@@ -1,88 +1,114 @@
 import Link from "next/link";
-import { Globe, ExternalLink, MessageCircle, Terminal, Heart, ArrowUpRight } from "lucide-react";
-import { siteConfig, navLinks } from "@/lib/constants";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { navLinks } from "@/lib/constants";
+import { profile } from "@/lib/content/profile";
+import { Logo } from "@/components/layout/logo";
+import { socialIcons, WhatsAppIcon } from "@/components/ui/social-icons";
+import { FooterCta } from "@/components/layout/footer-cta";
 
-const socialLinks = [
-  { name: "GitHub", href: siteConfig.links.github, icon: ExternalLink },
-  { name: "LinkedIn", href: siteConfig.links.linkedin, icon: Globe },
-  { name: "Twitter", href: siteConfig.links.twitter, icon: MessageCircle },
-];
+const linkClass = "text-sm text-muted-foreground transition-colors hover:text-accent";
+
+function ColumnTitle({ children }: { children: React.ReactNode }) {
+  return <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-foreground">{children}</h2>;
+}
 
 export function Footer() {
+  const year = new Date().getFullYear();
+  const { contact } = profile;
+
   return (
-    <footer className="relative border-t border-border">
-      {/* Gradient top accent */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+    <footer className="border-t border-border bg-[color-mix(in_oklab,var(--muted)_45%,var(--background))]">
+      <FooterCta />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Brand */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                <Terminal className="h-4 w-4 text-primary" />
-              </div>
-              <span className="font-mono text-sm font-semibold">
-                <span className="text-primary">TF</span>
-                <span className="text-muted-foreground">.</span>
-                <span className="text-foreground">dev</span>
-              </span>
-            </Link>
-            <p className="text-sm text-muted-foreground max-w-xs">
-              Building at the intersection of product, engineering, cybersecurity, and fintech.
-            </p>
-          </div>
-
-          {/* Navigation */}
-          <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
-              Navigation
-            </h3>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 group"
-                  >
-                    {link.label}
-                    <ArrowUpRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div>
-            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
-              Connect
-            </h3>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <a
-                  key={social.name}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground hover:text-primary hover:border-primary/30 hover:bg-primary/5 transition-all"
-                  aria-label={social.name}
-                >
-                  <social.icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-          </div>
+      {/* Columns */}
+      <div className="container-site grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.3fr] lg:gap-8">
+        <div className="max-w-sm">
+          <Logo />
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{profile.tagline}</p>
+          <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
+            <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
+            Based in {profile.location.base} · working across Nigeria and the UAE
+          </p>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground font-mono">
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+        <nav aria-label="Footer">
+          <ColumnTitle>Explore</ColumnTitle>
+          <ul className="space-y-2.5">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={linkClass}>
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <ColumnTitle>Connect</ColumnTitle>
+          <ul className="space-y-2.5">
+            {profile.socials.map((s) => {
+              const Icon = socialIcons[s.label];
+              return (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} group inline-flex items-center gap-2`}
+                  >
+                    <Icon className="size-4" />
+                    {s.label}
+                    <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div>
+          <ColumnTitle>Contact</ColumnTitle>
+          <ul className="space-y-2.5">
+            <li>
+              <a href={`mailto:${contact.email}`} className={`${linkClass} inline-flex items-center gap-2 break-all`}>
+                <Mail className="size-4 shrink-0" />
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a href={contact.phoneHref} className={`${linkClass} inline-flex items-center gap-2`}>
+                <Phone className="size-4 shrink-0" />
+                {contact.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} inline-flex items-center gap-2`}
+              >
+                <WhatsAppIcon className="size-4 shrink-0" />
+                Chat on WhatsApp
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Legal bar */}
+      <div className="border-t border-border">
+        <div className="container-site flex flex-col gap-3 py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {profile.name}. All rights reserved.
           </p>
-          <p className="text-xs text-muted-foreground flex items-center gap-1">
-            Built with <Heart className="h-3 w-3 text-destructive" /> and lots of coffee
-          </p>
+          <div className="flex items-center gap-5">
+            <span>Designed &amp; built by {profile.firstName}</span>
+            <Link href="/login" className="transition-colors hover:text-accent">
+              Sign in
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

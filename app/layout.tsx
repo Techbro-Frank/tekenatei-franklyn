@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { fontSans, fontMono, fontScript } from "@/lib/fonts";
+import { fontSans, fontDisplay } from "@/lib/fonts";
 import { siteConfig } from "@/lib/constants";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
-import { CustomCursor } from "@/components/ui/custom-cursor";
+import { Footer } from "@/components/layout/footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,16 +14,19 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "Tekenatei Franklyn",
-    "Product Manager",
-    "Front-End Engineer",
-    "Cybersecurity",
-    "AI",
-    "Data Analytics",
-    "FinTech",
-    "Portfolio",
+    "The Digital Leader",
+    "Lead Product Manager",
+    "Technical Product Manager",
+    "Software Engineer",
+    "Business Development",
+    "Procurement and Operations",
+    "Hospitality SaaS",
+    "Lagos",
+    "Bayelsa",
   ],
   authors: [{ name: siteConfig.creator }],
   creator: siteConfig.creator,
+  // Share image and favicon come from app/opengraph-image.tsx and app/icon.tsx.
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -31,21 +34,11 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: siteConfig.ogImage,
-        width: 1200,
-        height: 630,
-        alt: siteConfig.name,
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [siteConfig.ogImage],
-    creator: "@tekenatei",
   },
   robots: {
     index: true,
@@ -69,15 +62,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fontSans.variable} ${fontMono.variable} ${fontScript.variable}`}
+      className={`${fontSans.variable} ${fontDisplay.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background font-sans antialiased md:cursor-none">
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider>
-          <CustomCursor />
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+          >
+            Skip to content
+          </a>
           <div className="relative flex min-h-screen flex-col">
             <Navbar />
-            <div className="flex-1">{children}</div>
+            <main id="content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
           </div>
         </ThemeProvider>
       </body>

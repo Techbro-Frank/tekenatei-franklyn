@@ -1,16 +1,16 @@
-import { Inter, JetBrains_Mono, Dancing_Script } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 
+/** Body & UI. */
 export const fontSans = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
+  display: "swap",
 });
 
-export const fontMono = JetBrains_Mono({
+/** Headings & display: a refined serif for an executive voice. */
+export const fontDisplay = Fraunces({
   subsets: ["latin"],
-  variable: "--font-mono",
-});
-
-export const fontScript = Dancing_Script({
-  subsets: ["latin"],
-  variable: "--font-script",
+  variable: "--font-fraunces",
+  display: "swap",
+  axes: ["opsz", "SOFT"],
 });

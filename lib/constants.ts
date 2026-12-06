@@ -1,24 +1,23 @@
+import { profile } from "@/lib/content/profile";
+
 export const siteConfig = {
-  name: "Tekenatei Franklyn",
-  title: "Tekenatei Franklyn | Product Manager & Engineer",
+  name: profile.name,
+  title: `${profile.name} | The Digital Leader`,
   description:
-    "Product & Project Manager, Front-End Engineer, Cybersecurity Specialist, AI Enthusiast, Data Analyst, and FinTech Explorer. Building the future at the intersection of technology and innovation.",
-  url: "https://tekenatei.dev",
-  ogImage: "/images/og-default.png",
-  links: {
-    github: "https://github.com/tekenatei",
-    linkedin: "https://linkedin.com/in/tekenatei",
-    twitter: "https://twitter.com/tekenatei",
-  },
-  creator: "Tekenatei Franklyn",
+    "Tekenatei Franklyn is a digital leader, Lead Product Manager, software engineer and business developer building products, businesses and people across Nigeria and the UAE.",
+  /** Canonical site URL (override with NEXT_PUBLIC_SITE_URL, e.g. for a preview domain). */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://tekenateifranklyn.tech",
+  creator: profile.name,
 } as const;
 
+/** Main navigation. (Services live on the Contact page and the home page's "Work with me" section.) */
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "My Story", href: "/my-story" },
-  { label: "Portfolios", href: "/portfolios" },
   { label: "Journey", href: "/journey" },
-  { label: "Blog", href: "/blog" },
+  { label: "Work", href: "/work" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/** The site-wide call to action. */
+export const primaryCta = { label: "Work with me", href: "/contact" } as const;
