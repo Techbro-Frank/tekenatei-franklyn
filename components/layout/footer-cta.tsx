@@ -9,10 +9,12 @@ import { StatusDot } from "@/components/ui/badge";
 import { WhatsAppIcon } from "@/components/ui/social-icons";
 import { Reveal } from "@/components/ui/reveal";
 
-/** "Open to opportunities" band above the footer; hidden on /contact, where it would point to itself. */
+/** "Open to opportunities" band above the footer; hidden where it would be redundant or out of place. */
+const HIDDEN_ON = ["/contact", "/login"];
+
 export function FooterCta() {
   const pathname = usePathname();
-  if (pathname === "/contact") return null;
+  if (HIDDEN_ON.includes(pathname)) return null;
   const { contact } = profile;
   return (
     <div className="border-b border-border">
