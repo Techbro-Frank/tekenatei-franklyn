@@ -25,12 +25,8 @@ export function JourneyClose() {
         </RevealGroup>
       </Section>
 
-      {/* Gratitude: always in the deep-navy "chapter break" palette */}
-      <section
-        data-theme="executive"
-        aria-labelledby="gratitude-title"
-        className="bg-spotlight section-y bg-[color-mix(in_oklab,var(--background)_72%,black)] text-foreground"
-      >
+      {/* Gratitude: a deep "band" variant of the current theme */}
+      <section aria-labelledby="gratitude-title" className="band bg-spotlight section-y bg-background text-foreground">
         <div className="container-site">
           <Reveal className="max-w-3xl">
             <p className="eyebrow mb-4">{gratitude.eyebrow}</p>
@@ -40,7 +36,7 @@ export function JourneyClose() {
           </Reveal>
           <RevealGroup className="mt-10 grid gap-5 lg:grid-cols-3">
             {gratitude.people.map((p) => (
-              <RevealItem key={p.name} as="article" className="rounded-xl border border-border bg-card/60 p-6 sm:p-7">
+              <RevealItem key={p.name} as="article" className="touch-focus rounded-xl border border-border bg-card/60 p-6 sm:p-7">
                 <Heart aria-hidden className="size-5 text-accent" />
                 <h3 className="mt-4 text-2xl font-semibold">{p.name}</h3>
                 <p className="mt-3 text-[0.98rem] leading-relaxed text-muted-foreground">{p.text}</p>

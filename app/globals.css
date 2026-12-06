@@ -83,11 +83,11 @@
   --ring: #14284b;
   --primary: #14284b;
   --primary-foreground: #f7f4ee;
-  --accent: #8a6a1f;
+  --accent: #7a5d18;
   --accent-foreground: #ffffff;
   --secondary: #2a4f9e;
   --secondary-foreground: #ffffff;
-  --glow: rgba(138, 106, 31, 0.08);
+  --glow: rgba(122, 93, 24, 0.08);
   --shadow: 0 1px 2px rgba(20, 32, 47, 0.06), 0 12px 32px -12px rgba(20, 32, 47, 0.18);
 }
 
@@ -143,12 +143,79 @@
   --ring: #1f3a8a;
   --primary: #1f3a8a;
   --primary-foreground: #ffffff;
-  --accent: #8a6a1f;
+  --accent: #2b4bb0;
   --accent-foreground: #ffffff;
   --secondary: #1f3a8a;
   --secondary-foreground: #ffffff;
   --glow: rgba(31, 58, 138, 0.07);
   --shadow: 0 1px 2px rgba(20, 26, 51, 0.06), 0 12px 32px -12px rgba(20, 26, 51, 0.18);
+}
+
+/*
+ * "Band": a deep, dark variant of the current theme for emotional chapter-break
+ * sections (Vision, Gratitude). Each theme gets its own family colour.
+ * All pairs checked for contrast (body text ≥ 7:1).
+ */
+.band {
+  color-scheme: dark;
+  --primary-foreground: #0a0a0b;
+  --accent-foreground: #0a0a0b;
+}
+:root .band,
+[data-theme="executive"] .band {
+  --background: #060d18;
+  --foreground: #e9edf3;
+  --card: #0c1729;
+  --muted: #111f36;
+  --muted-foreground: #9aa8bc;
+  --border: #1c2a42;
+  --accent: #d4b465;
+  --primary: #c9a44c;
+  --glow: rgba(201, 164, 76, 0.1);
+}
+[data-theme="ivory"] .band {
+  --background: #14202f;
+  --foreground: #f7f4ee;
+  --card: #1c2a3c;
+  --muted: #223247;
+  --muted-foreground: #b4bdc9;
+  --border: #2c3d54;
+  --accent: #d9bb6c;
+  --primary: #d9bb6c;
+  --glow: rgba(217, 187, 108, 0.1);
+}
+[data-theme="onyx"] .band {
+  --background: #000000;
+  --foreground: #ececec;
+  --card: #101012;
+  --muted: #18181b;
+  --muted-foreground: #a1a1a8;
+  --border: #242428;
+  --accent: #d4b872;
+  --primary: #d4b872;
+  --glow: rgba(212, 184, 114, 0.09);
+}
+[data-theme="emerald"] .band {
+  --background: #06120e;
+  --foreground: #e8efea;
+  --card: #0d1f19;
+  --muted: #122a22;
+  --muted-foreground: #9db3a9;
+  --border: #1c3a31;
+  --accent: #d4b465;
+  --primary: #c9a44c;
+  --glow: rgba(201, 164, 76, 0.1);
+}
+[data-theme="royal"] .band {
+  --background: #0f1a3d;
+  --foreground: #f4f5f9;
+  --card: #17244f;
+  --muted: #1d2b5c;
+  --muted-foreground: #b3bad2;
+  --border: #2a3a73;
+  --accent: #d9bb6c;
+  --primary: #d9bb6c;
+  --glow: rgba(217, 187, 108, 0.1);
 }
 
 /* Shared status colours */

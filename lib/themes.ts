@@ -16,7 +16,7 @@ export const themes = [
     name: "Ivory",
     description: "Warm light",
     mode: "light",
-    swatch: { bg: "#F7F4EE", accent: "#14284B" },
+    swatch: { bg: "#F7F4EE", accent: "#7A5D18" },
   },
   {
     id: "onyx",

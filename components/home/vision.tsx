@@ -3,16 +3,15 @@ import { homeCopy, profile } from "@/lib/content";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
 
 /**
- * The emotional centre of the page. Always rendered in the Executive palette
- * (deep navy & gold) so it reads as a deliberate "chapter break" in every theme.
+ * The emotional centre of the page, rendered as a "band": a deep variant of the
+ * current theme, so it reads as a deliberate chapter break in every theme.
  */
 export function Vision() {
   const copy = homeCopy.vision;
   return (
     <section
-      data-theme="executive"
       aria-labelledby="vision-title"
-      className="bg-spotlight section-y relative overflow-hidden bg-[color-mix(in_oklab,var(--background)_72%,black)] text-foreground"
+      className="band bg-spotlight section-y relative overflow-hidden bg-background text-foreground"
     >
       {/* Large decorative monogram */}
       <span
