@@ -60,7 +60,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`Change theme (current: ${current.name})`}
-        className="inline-flex h-9 items-center gap-2 rounded-md border border-border px-2.5 text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+        className="inline-flex h-10 items-center gap-2 rounded-md border border-border px-2.5 lg:h-9 text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
       >
         <Palette className="size-4" />
         <Swatch bg={current.swatch.bg} accent={current.swatch.accent} className="size-4" />

@@ -46,7 +46,7 @@ export function Credentials() {
             <RevealItem
               key={c.title}
               as="li"
-              className="flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-[color-mix(in_oklab,var(--accent)_45%,var(--border))]"
+              className="touch-focus flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-[color-mix(in_oklab,var(--accent)_45%,var(--border))]"
             >
               <div className="flex items-center justify-between gap-3">
                 <Badge variant="outline">{c.area}</Badge>

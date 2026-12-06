@@ -27,7 +27,7 @@ export function SelectedWork() {
           <RevealItem
             key={p.slug}
             as="article"
-            className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow,transform] duration-500 ease-[var(--ease-executive)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))] hover:shadow-elevated"
+            className="touch-focus group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow,transform] active:scale-[0.99] duration-500 ease-[var(--ease-executive)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))] hover:shadow-elevated"
           >
             <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-muted">
               <Image

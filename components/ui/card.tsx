@@ -12,7 +12,7 @@ export function Card({ className, interactive = false, ...props }: CardProps) {
       className={cn(
         "relative rounded-xl border border-border bg-card text-card-foreground",
         interactive &&
-          "transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-executive)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))] hover:shadow-elevated",
+          "touch-focus transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-executive)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))] hover:shadow-elevated",
         className
       )}
       {...props}

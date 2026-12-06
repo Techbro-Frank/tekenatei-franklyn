@@ -107,7 +107,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls={menuId}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-accent lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:border-accent active:bg-muted lg:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>

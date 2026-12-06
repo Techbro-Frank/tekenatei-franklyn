@@ -17,7 +17,7 @@ export const metadata: Metadata = generatePageMetadata({
 });
 
 const methodClass =
-  "group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))]";
+  "touch-focus group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-[border-color,transform] active:scale-[0.99] hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))]";
 
 export default function ContactPage() {
   const { contact } = profile;
@@ -38,7 +38,7 @@ export default function ContactPage() {
       <section aria-label="Contact details and form" className="pb-16 lg:pb-24">
         <div className="container-site grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           {/* Direct contact */}
-          <Reveal className="space-y-6">
+          <Reveal className="min-w-0 space-y-6">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm text-muted-foreground">
               <StatusDot /> {profile.availability.note}
             </p>
@@ -94,7 +94,7 @@ export default function ContactPage() {
           </Reveal>
 
           {/* Form */}
-          <Reveal delay={0.08} className="rounded-2xl border border-border bg-card p-6 shadow-elevated sm:p-8">
+          <Reveal delay={0.08} className="min-w-0 rounded-2xl border border-border bg-card p-6 shadow-elevated sm:p-8">
             <h2 className="text-2xl font-semibold">Send a message</h2>
             <p className="mt-1.5 text-sm text-muted-foreground">A few details and I&apos;ll get back to you.</p>
             <div className="mt-6">

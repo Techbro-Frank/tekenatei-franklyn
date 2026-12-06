@@ -25,7 +25,7 @@ export function Leadership() {
           <RevealItem
             key={role.id}
             as="article"
-            className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-[border-color,box-shadow,transform] duration-500 ease-[var(--ease-executive)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))] hover:shadow-elevated sm:p-7"
+            className="touch-focus group flex flex-col rounded-xl border border-border bg-card p-6 transition-[border-color,box-shadow,transform] duration-500 ease-[var(--ease-executive)] hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))] hover:shadow-elevated sm:p-7"
           >
             <div className="flex items-start justify-between gap-4">
               <span

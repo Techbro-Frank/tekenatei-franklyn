@@ -21,7 +21,7 @@ export function WorkWithMe() {
         {services.map((s) => {
           const Icon = icons[s.id] ?? Compass;
           return (
-            <RevealItem key={s.id} as="article" className="flex flex-col rounded-xl border border-border bg-card p-6">
+            <RevealItem key={s.id} as="article" className="touch-focus flex flex-col rounded-xl border border-border bg-card p-6">
               <Icon className="size-6 text-accent" />
               <h3 className="mt-5 text-lg font-semibold leading-snug">{s.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.description}</p>

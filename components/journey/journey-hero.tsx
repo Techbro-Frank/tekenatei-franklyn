@@ -49,7 +49,7 @@ export function JourneyHero() {
               <li key={c.id}>
                 <a
                   href={`#${c.id}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
+                  className="group inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-sm active:bg-muted sm:py-1.5 text-muted-foreground transition-colors hover:border-accent hover:text-foreground"
                 >
                   <span className="nums font-display text-xs text-accent">{String(i + 1).padStart(2, "0")}</span>
                   {c.title}

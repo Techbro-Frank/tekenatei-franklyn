@@ -6,7 +6,7 @@ import { Logo } from "@/components/layout/logo";
 import { socialIcons, WhatsAppIcon } from "@/components/ui/social-icons";
 import { FooterCta } from "@/components/layout/footer-cta";
 
-const linkClass = "text-sm text-muted-foreground transition-colors hover:text-accent";
+const linkClass = "inline-block py-1 text-sm text-muted-foreground transition-colors hover:text-accent active:text-accent";
 
 function ColumnTitle({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-foreground">{children}</h2>;
@@ -33,7 +33,7 @@ export function Footer() {
 
         <nav aria-label="Footer">
           <ColumnTitle>Explore</ColumnTitle>
-          <ul className="space-y-2.5">
+          <ul className="space-y-1">
             {navLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkClass}>
@@ -46,7 +46,7 @@ export function Footer() {
 
         <div>
           <ColumnTitle>Connect</ColumnTitle>
-          <ul className="space-y-2.5">
+          <ul className="space-y-1">
             {profile.socials.map((s) => {
               const Icon = socialIcons[s.label];
               return (
@@ -69,7 +69,7 @@ export function Footer() {
 
         <div>
           <ColumnTitle>Contact</ColumnTitle>
-          <ul className="space-y-2.5">
+          <ul className="space-y-1">
             <li>
               <a href={`mailto:${contact.email}`} className={`${linkClass} inline-flex items-center gap-2 break-all`}>
                 <Mail className="size-4 shrink-0" />

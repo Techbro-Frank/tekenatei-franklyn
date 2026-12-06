@@ -13,7 +13,7 @@ type Topic = (typeof enquiryTopics)[number];
 const isTopic = (v: string | null): v is Topic => !!v && (enquiryTopics as readonly string[]).includes(v);
 
 const fieldClass =
-  "mt-1.5 w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-[0.95rem] text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring";
+  "mt-1.5 w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-base text-foreground sm:text-[0.95rem] placeholder:text-muted-foreground/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring";
 
 /**
  * Enquiry form. There's no backend: submitting opens the visitor's email app with the

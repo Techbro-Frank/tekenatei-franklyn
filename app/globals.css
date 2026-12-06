@@ -235,6 +235,8 @@
   }
 
   html {
+    /* Our own :active states replace the grey mobile tap flash. */
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: var(--border) var(--background);
@@ -312,6 +314,49 @@ details.disclosure > summary {
 }
 details.disclosure > summary::-webkit-details-marker {
   display: none;
+}
+
+/*
+ * TOUCH EQUIVALENTS OF HOVER
+ * Phones can't hover, so cards "light up" (gold border + shadow) as they pass through the
+ * middle of the screen, and hover-drawn underlines draw themselves while scrolling.
+ * Uses scroll-driven animations where supported; elsewhere cards simply stay at rest.
+ */
+@keyframes touch-focus {
+  0%,
+  100% {
+    border-color: var(--border);
+    box-shadow: none;
+  }
+  38%,
+  62% {
+    border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
+    box-shadow: var(--shadow);
+  }
+}
+@keyframes touch-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .touch-focus {
+      animation: touch-focus linear both;
+      animation-timeline: view();
+      animation-range: cover 10% cover 90%;
+    }
+    .touch-draw {
+      /* Neutralise the hover-only scale-x-0 (Tailwind's scale property); the line is drawn via transform. */
+      --tw-scale-x: 100%;
+      animation: touch-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 55%;
+    }
+  }
 }
 
 /* Typing cursor */

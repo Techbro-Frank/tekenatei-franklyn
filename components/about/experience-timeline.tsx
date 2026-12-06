@@ -28,7 +28,7 @@ export function ExperienceTimeline() {
                 )}
               />
 
-              <details className="disclosure group rounded-xl border border-border bg-card transition-colors hover:border-[color-mix(in_oklab,var(--accent)_45%,var(--border))]">
+              <details className="disclosure touch-focus group rounded-xl border border-border bg-card transition-colors hover:border-[color-mix(in_oklab,var(--accent)_45%,var(--border))]">
                 <summary className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
                   <div className="min-w-0">
                     <p className="nums flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-muted-foreground">

@@ -28,7 +28,7 @@ export function Interests() {
             <RevealItem
               key={item.id}
               as="article"
-              className="group rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))]"
+              className="touch-focus group rounded-xl border border-border bg-card p-6 transition-colors duration-300 hover:border-[color-mix(in_oklab,var(--accent)_55%,var(--border))]"
             >
               <div className="flex items-center justify-between">
                 <Icon className="size-6 text-accent transition-transform duration-500 ease-[var(--ease-executive)] group-hover:-translate-y-0.5" />

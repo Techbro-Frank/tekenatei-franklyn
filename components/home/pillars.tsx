@@ -42,7 +42,7 @@ export function Pillars() {
               {/* Gold underline that grows on hover */}
               <span
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-executive)] group-hover:scale-x-100"
+                className="touch-draw absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[var(--ease-executive)] group-hover:scale-x-100"
               />
             </RevealItem>
           );
