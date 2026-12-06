@@ -1,0 +1,345 @@
+<!doctype html>
+<!--
+  Source for public/resume.pdf. Edit this file, then regenerate the PDF with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer \
+    --print-to-pdf=public/resume.pdf docs/resume/resume.html
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tekenatei Franklyn – Resume</title>
+    <style>
+      @page {
+        size: Letter;
+        margin: 0.55in 0.6in 0.55in 0.6in;
+      }
+      :root {
+        --navy: #1f3864;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Times New Roman", Times, serif;
+        font-size: 11pt;
+        line-height: 1.18;
+        color: #000;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 4pt;
+      }
+      h1 {
+        margin: 0;
+        font-size: 17pt;
+        color: var(--navy);
+        font-weight: bold;
+      }
+      .contact {
+        margin: 1pt 0 0;
+      }
+      a {
+        color: #1155cc;
+      }
+      section {
+        margin-top: 9pt;
+      }
+      h2 {
+        margin: 0 0 2pt;
+        padding-bottom: 1pt;
+        font-size: 11.5pt;
+        color: var(--navy);
+        text-transform: uppercase;
+        border-bottom: 1.2px solid #000;
+      }
+      p {
+        margin: 0;
+        text-align: justify;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12pt;
+        font-weight: bold;
+        color: var(--navy);
+      }
+      .row .date {
+        white-space: nowrap;
+      }
+      .plain-row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .plain-row .date {
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      .job {
+        margin-top: 7pt;
+      }
+      /* Keep a role heading with its first lines; let long roles flow across pages. */
+      .row {
+        break-after: avoid;
+      }
+      li {
+        break-inside: avoid;
+      }
+      .job:first-of-type {
+        margin-top: 0;
+      }
+      ul {
+        margin: 1pt 0 0;
+        padding-left: 22pt;
+        list-style: none;
+      }
+      li {
+        position: relative;
+        text-align: justify;
+      }
+      li::before {
+        content: "●";
+        position: absolute;
+        left: -16pt;
+        font-size: 8.5pt;
+        top: 1.5pt;
+      }
+      .page-break {
+        break-before: page;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Tekenatei Franklyn</h1>
+      <p class="contact" style="text-align: center">
+        Nigerian | No. 6 Akali Street, Etegwe, Yenagoa | +2348128022713
+      </p>
+      <p style="text-align: center">
+        <a href="mailto:tekenafranklyn@gmail.com">tekenafranklyn@gmail.com</a> |
+        <a href="https://www.linkedin.com/in/tekenateifranklyn/">LinkedIn</a> |
+        <a href="https://tekenateifranklyn.tech">tekenateifranklyn.tech</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        A Product/Project Manager and Business Development professional, bringing an entrepreneurial leadership spirit
+        and analytical mindset with skills in Tech, Procurement and Operations, Marketing, Business Development, Data
+        Analytics, Oil and Gas and Research.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="plain-row">
+        <span>Niger Delta University – Yenagoa, Nigeria</span>
+        <span class="date">November 2019 – May 2024</span>
+      </div>
+      <p>Bsc, Geography and Environmental Management. CGPA: 4.22/5</p>
+    </section>
+
+    <section>
+      <h2>Work Experience</h2>
+
+      <div class="job">
+        <div class="row">
+          <span>Procurement &amp; Operations Manager – AVAC Horizons General Trading FZCO, Dubai</span>
+          <span class="date">July 2026 – Till Date.</span>
+        </div>
+        <ul>
+          <li>
+            Manage end-to-end procurement and operations for EPC (Engineering, Procurement &amp; Construction) supply orders
+            across Africa and the Middle East, from sourcing to delivery at the destination port.
+          </li>
+          <li>
+            Source client project requirements from a pool of global OEMs, mainly in China; write and issue RFQs and engage
+            manufacturers by email, WeChat, phone, Alibaba and direct outreach.
+          </li>
+          <li>
+            Analyse and evaluate competing OEM offers on price, specification, lead time and capability, and present the best
+            three to clients, working with the CEO, Chairman, MD and GM on negotiations and key decisions.
+          </li>
+          <li>
+            Arrange third-party inspection (SGS) and coordinate inspectors in the OEM's city before payment; manage production
+            follow-up, corrections, payment milestones and order completion.
+          </li>
+          <li>
+            Run shipping operations: packing lists, item, drum and container marking, packing, freight forwarding and export
+            documents such as Declarations of Conformity; respond to client correspondence and sign operational documents.
+          </li>
+          <li>Designed and built the company website (avachorizons.com) before joining the team.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row">
+          <span>IT Administrator &amp; Business Development Analyst – CAADES Group, Lagos</span>
+          <span class="date">February 2026 – Till Date.</span>
+        </div>
+        <ul>
+          <li>
+            Manage IT infrastructure, websites, business systems, domains, hosting, Microsoft 365 services and user
+            administration for an oil and gas group operating across upstream, midstream and downstream.
+          </li>
+          <li>
+            Conduct market research, commercial due diligence, feasibility studies and market-entry strategies; led the
+            assessment for a proposed private-label lubricants business and prepared Chairman-level investment presentations.
+          </li>
+          <li>
+            Support the Chairman, MD and Group GM on strategic projects, investments, procurement initiatives and corporate
+            partnership engagements.
+          </li>
+          <li>
+            Coordinate with international manufacturers, OEMs and partners across Asia, the Middle East and Europe; evaluate
+            technical proposals and supplier capabilities and prepare RFQs for major procurement projects.
+          </li>
+          <li>Designed and built the company website (caadesenergies.com).</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row">
+          <span>Product/Project Manager – Qiit Technologies (Hellosauri &amp; Anli Solutions). Nigeria</span>
+          <span class="date">July 2024 – Till Date.</span>
+        </div>
+        <ul>
+          <li>
+            Defined product strategy and roadmap for Hellosauri and Anli Solutions, aligning with company goals, prioritizing
+            features and driving growth.
+          </li>
+          <li>
+            Conducted user research and data analysis to enhance user experience, translating insights into impactful product
+            features.
+          </li>
+          <li>
+            The skill to effectively communicate and collaborate with various teams, including engineering, design, marketing
+            and sales. Building strong relationships across departments ensures that everyone is aligned and working towards a
+            common goal.
+          </li>
+          <li>
+            The ability to analyze data, track key performance indicators (KPIs), and use metrics to inform product decisions.
+          </li>
+          <li>I successfully managed Anli Solutions and Hellosauri within an Agile framework.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row" style="justify-content: flex-start">
+          <span>Health, Safety &amp; Environment (HSE) / Environmental Project Management Intern (SIWES)</span>
+        </div>
+        <div class="row">
+          <span>Opensea Oil and Gas Limited (OOGL), Yenagoa, Bayelsa State</span>
+          <span class="date">March 2022 – January 2023</span>
+        </div>
+        <ul>
+          <li>
+            Participated in the Student Industrial Work Experience Scheme (SIWES) with focus on understanding the general
+            operations of the oil and gas industry, especially support services such as marine logistics, haulage, LPG supply,
+            procurement and offshore services.
+          </li>
+          <li>
+            Supported the HSE unit by learning and assisting with Health, Safety and Environment policies, safety procedures,
+            toolbox meetings and basic risk awareness for marine and haulage operations.
+          </li>
+          <li>
+            Worked with supervisors and team members to understand environmental protection practices, community relations,
+            Nigerian local content policy and corporate social responsibility activities.
+          </li>
+          <li>
+            Assisted in basic environmental and project-related tasks, applying project management skills to track activities,
+            documentation and compliance with safety and environmental guidelines.
+          </li>
+          <li>
+            Gained exposure to procurement and offshore completion support services, including awareness of well drilling and
+            completion equipment such as wellheads, tubulars, casings and control valves.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row">
+          <span>Virtual/Executive Assistant, ALX Africa</span>
+          <span class="date">July 2022 - Feb 2023</span>
+        </div>
+        <ul>
+          <li>
+            Developed and implemented project management plans for three projects, ensuring seamless coordination and timely
+            completion
+          </li>
+          <li>Conducted thorough market research, delivering insightful reports that guided strategic decision-making</li>
+          <li>
+            Managed key administrative tasks vital for project and CEO level management, including: Organized project
+            documents for easy access and reference, coordinated meetings, ensuring stakeholder preparedness and Monitored
+            project timelines, addressing delays proactively.
+          </li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="row">
+          <span>Freelance Writer, Remote.</span>
+          <span class="date">March 2020 - Till Date.</span>
+        </div>
+        <ul>
+          <li>
+            Produced high-quality, SEO-optimized content that ranked on Google, driving traffic and engagement for clients
+            across various industries.
+          </li>
+          <li>
+            Delivered compelling long-form and short-form copy, including blog posts, website content, thought leadership
+            articles and sales pages that increased conversions.
+          </li>
+          <li>
+            Collaborated with businesses and individuals to develop AI-enhanced, research-backed content strategies, improving
+            brand authority and audience reach.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills and Tools</h2>
+      <ul>
+        <li>Strong analytical and problem-solving abilities.</li>
+        <li>Efficient Communication and Cross-Functional Team Collaboration Skills</li>
+        <li>Understanding of the product development lifecycle.</li>
+        <li>Creative thinking and innovative approach to challenges.</li>
+        <li>Skilled in Agile and Waterfall project management methodologies.</li>
+        <li>
+          Procurement and operations: strategic sourcing, RFQs, OEM and supplier management, SGS inspection, shipping and
+          export documentation.
+        </li>
+        <li>IT administration: Microsoft 365, domains and hosting, website development and business systems.</li>
+        <li>Experienced in using MS Office Suite, Google Suite, Slack, Jira, Notion, Trello, confluence and Teams.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Projects and Awards/Activities</h2>
+      <p>
+        <b>Best Graduating Student</b>: Graduated with a CGPA of 4.22, recognized for academic excellence in the department
+        and faculty, with awards received for outstanding performance in all four years of study.
+      </p>
+      <p>
+        <b>Leadership Experience</b>: Throughout my academic journey, I was appointed as the General Course Representative
+        from 100-level, serving until graduation. Recognizing my academic excellence, the Dean appointed me as the Director of
+        Sport in the Student Management Interface Committee (SMIC). And I was elected as the Secretary General of the Faculty
+        of Social Sciences among other Volunteer Leadership Roles.
+      </p>
+    </section>
+
+    <section>
+      <h2>Online Courses and Extracurricular Education (Certifications)</h2>
+      <ul>
+        <li>Piston &amp; Fusion Business Academy — Technical Support for IT Specialists</li>
+        <li>Cholatrek Institutes Product Management Course</li>
+        <li>ALX/Holberton Software Engineering Program and ALX Virtual Assistant Programme</li>
+        <li>Google Digital Marketing and E-commerce Professional Certification</li>
+        <li>Google Project management Professional Certification</li>
+        <li>LinkedIn Entrepreneurship Learning Pathway</li>
+      </ul>
+    </section>
+  </body>
+</html>
