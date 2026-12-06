@@ -19,7 +19,7 @@ function BrowserFrame({ project, priority }: { project: Project; priority?: bool
         </span>
         <span className="truncate rounded-md bg-muted px-3 py-1 text-xs text-muted-foreground">{host}</span>
       </div>
-      <div className="relative aspect-[16/10] bg-muted">
+      <div className={cn("relative aspect-[16/10]", project.imageFit === "contain" ? "bg-white" : "bg-muted")}>
         {project.image.src ? (
           <Image
             src={project.image.src}
@@ -27,7 +27,7 @@ function BrowserFrame({ project, priority }: { project: Project; priority?: bool
             fill
             priority={priority}
             sizes="(min-width: 1024px) 600px, 100vw"
-            className="object-cover object-top"
+            className={project.imageFit === "contain" ? "object-contain p-6 sm:p-10" : "object-cover object-top"}
           />
         ) : (
           // Designed placeholder when no screenshot is available yet.

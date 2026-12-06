@@ -113,10 +113,10 @@ export const projects: Project[] = [
     client: "Qiit Technology",
     year: "2023 – 2024",
     image: {
-      // TODO(asset): add a Hello Sauri screenshot; falls back to a styled placeholder.
-      src: "",
-      alt: "Hello Sauri travel and ticketing app",
+      src: "/images/work/hellosauri.webp",
+      alt: "Sauri logo, powered by Qiit Technologies",
     },
+    imageFit: "contain",
     challenge:
       "Travellers in Nigeria juggle separate platforms to book flights, intercity buses, car rentals and event tickets.",
     solution:

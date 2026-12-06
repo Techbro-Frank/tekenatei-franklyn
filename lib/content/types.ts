@@ -54,6 +54,8 @@ export interface Project {
   /** Shown for products only; client websites omit it. */
   year?: string;
   image: { src: string; alt: string };
+  /** "contain" for logos on white; screenshots default to "cover". */
+  imageFit?: "cover" | "contain";
   /** Optional secondary image (e.g. product UI). */
   gallery?: { src: string; alt: string }[];
   challenge: string;
