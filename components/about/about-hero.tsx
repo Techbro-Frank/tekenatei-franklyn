@@ -93,7 +93,7 @@ export function AboutHero() {
           initial={reduce ? false : { opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, ease: easeExecutive, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-[380px] lg:mx-0 lg:ml-auto"
+          className="relative order-first mx-auto w-full max-w-[380px] lg:order-none lg:mx-0 lg:ml-auto"
         >
           <div className="relative">
             <div

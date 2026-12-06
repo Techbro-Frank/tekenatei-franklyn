@@ -48,7 +48,7 @@ export function Hero() {
       />
 
       <div className="container-site relative grid items-center gap-x-16 gap-y-10 lg:grid-cols-[1.08fr_0.92fr]">
-        {/* ── Copy ── (phones: copy → portrait → roles; desktop: copy + roles left, portrait right) */}
+        {/* ── Copy ── (phones: portrait → copy → roles; desktop: copy + roles left, portrait right) */}
         <div className="max-w-2xl lg:col-start-1 lg:row-start-1 lg:self-end">
           <motion.p
             {...anim(0)}
@@ -100,7 +100,7 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, scale: 0.97, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 1, ease: easeExecutive, delay: 0.2 }}
-          className="relative mx-auto w-full max-w-[460px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:ml-auto"
+          className="relative order-first mx-auto w-full max-w-[460px] lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:ml-auto"
         >
           {/* Gold offset frame */}
           <div
