@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Serve images straight from the CDN instead of Vercel Image Optimization.
+  // This account's Hobby quota is shared with the hotel site, and the
+  // portfolio's images are already small, so optimizing them isn't worth it.
+  images: { unoptimized: true },
   async redirects() {
     return [
       // One canonical address: www → apex.
