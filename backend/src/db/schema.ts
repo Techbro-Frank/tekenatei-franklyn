@@ -1,4 +1,4 @@
-import { boolean, index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 /**
  * The database blueprint (the "schema"). Each pgTable is one table, and each
@@ -58,3 +58,37 @@ export const sessions = pgTable(
 );
 
 export type User = typeof users.$inferSelect;
+
+// Spaces: the big areas of work and life (Franklyn Group, AI Engineering...).
+// Icon and colour are short keys the website maps to an icon and a colour.
+export const spaces = pgTable('spaces', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  name: text('name').notNull(),
+  description: text('description'),
+  icon: text('icon').notNull().default('folder'),
+  color: text('color').notNull().default('blue'),
+  position: integer('position').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Folders inside a space. parent_id points at another folder (null = top level),
+// so folders nest as deep as needed. Deleting a folder deletes what's inside it.
+export const folders = pgTable(
+  'folders',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    spaceId: uuid('space_id')
+      .notNull()
+      .references(() => spaces.id, { onDelete: 'cascade' }),
+    parentId: uuid('parent_id').references((): AnyPgColumn => folders.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    position: integer('position').notNull().default(0),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('folders_space_id_idx').on(table.spaceId), index('folders_parent_id_idx').on(table.parentId)],
+);
+
+export type Space = typeof spaces.$inferSelect;
+export type Folder = typeof folders.$inferSelect;
