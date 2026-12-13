@@ -78,7 +78,7 @@ Not listed: MongoDB, which hasn't been used yet.
 - **Contact form → API:** website messages are saved to the database and show
   up in the Office **Inbox**. Email and WhatsApp stay as fallbacks.
 
-## Phase 3: Spaces, the organisation system ⬜
+## Phase 3: Spaces, the organisation system ✅
 
 - **Spaces** are your big areas, for example:
   - Founder & Group CEO, Franklyn Group

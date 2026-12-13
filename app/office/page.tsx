@@ -21,7 +21,7 @@ const timeAgo = (iso: string) => {
 /** Build roadmap for The Office (docs/OFFICE_PLAN.md). */
 const roadmap = [
   { phase: 2, label: "Foundation, sign-in & inbox", done: true },
-  { phase: 3, label: "Spaces & folders" },
+  { phase: 3, label: "Spaces & folders", done: true },
   { phase: 4, label: "Library & learning" },
   { phase: 5, label: "Notes & documents" },
   { phase: 6, label: "Tasks & calendar" },

@@ -63,13 +63,7 @@ export const officeModules: Record<string, OfficeModule> = {
     label: "Spaces",
     href: "/office/spaces",
     Icon: FolderKanban,
-    phase: 3,
     description: "One home for each area of your life and ambition, with folders inside.",
-    features: [
-      "Spaces like Franklyn Group, Governor of Bayelsa State, Military Technology, AI Engineering",
-      "Folders inside folders to structure each space",
-      "Resources, notes and tasks for a space, all in one view",
-    ],
   },
   library: {
     id: "library",
