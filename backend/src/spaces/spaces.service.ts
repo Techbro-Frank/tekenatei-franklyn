@@ -43,14 +43,15 @@ export class SpacesService {
   async addStarter() {
     const [{ n }] = await this.db.select({ n: count() }).from(spaces);
     if (Number(n) > 0) throw new ConflictException('You already have spaces.');
+    // Two inserts in one transaction: all spaces, then all their folders.
     await this.db.transaction(async (tx) => {
-      for (const [i, s] of STARTER_SPACES.entries()) {
-        const [space] = await tx
-          .insert(spaces)
-          .values({ name: s.name, description: s.description, icon: s.icon, color: s.color, position: i })
-          .returning({ id: spaces.id });
-        await tx.insert(folders).values(s.folders.map((name, j) => ({ spaceId: space.id, name, position: j })));
-      }
+      const made = await tx
+        .insert(spaces)
+        .values(STARTER_SPACES.map((s, i) => ({ name: s.name, description: s.description, icon: s.icon, color: s.color, position: i })))
+        .returning({ id: spaces.id, position: spaces.position });
+      await tx
+        .insert(folders)
+        .values(made.flatMap((m) => STARTER_SPACES[m.position].folders.map((name, j) => ({ spaceId: m.id, name, position: j }))));
     });
     return this.list();
   }
