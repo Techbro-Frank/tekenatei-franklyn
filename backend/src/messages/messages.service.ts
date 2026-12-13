@@ -1,4 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
+import { desc, eq } from 'drizzle-orm';
 import { DB, type Database } from '../db/database.module.js';
 import { messages } from '../db/schema.js';
 import type { CreateMessageDto } from './dto/create-message.dto.js';
@@ -20,5 +21,17 @@ export class MessagesService {
       })
       .returning({ id: messages.id, createdAt: messages.createdAt });
     return saved;
+  }
+
+  list() {
+    return this.db.select().from(messages).orderBy(desc(messages.createdAt)).limit(500);
+  }
+
+  async setRead(id: string, read: boolean) {
+    await this.db.update(messages).set({ read }).where(eq(messages.id, id));
+  }
+
+  async remove(id: string) {
+    await this.db.delete(messages).where(eq(messages.id, id));
   }
 }
