@@ -56,6 +56,7 @@ export const projects: Project[] = [
       "The hotel also runs its operations on Anli.",
     ],
     scope: ["UX & visual design", "Front-end development", "Booking flow", "SEO"],
+    stack: ["Next.js", "React 19", "TypeScript", "Tailwind CSS v4", "Framer Motion", "GSAP", "Lenis", "TanStack Query", "React Hook Form", "Zod", "Turso (libSQL)", "Vercel"],
     featured: true,
   },
   {
@@ -79,6 +80,7 @@ export const projects: Project[] = [
       "The project led directly to a full-time operations leadership role.",
     ],
     scope: ["Information architecture", "Copy & positioning", "Design", "Development"],
+    stack: ["React 19", "TypeScript", "React Router", "Tailwind CSS", "shadcn/ui", "Radix UI", "D3 (d3-geo)", "react-simple-maps", "TopoJSON", "Vite", "GitHub Pages"],
     featured: true,
   },
   {
@@ -102,6 +104,7 @@ export const projects: Project[] = [
       "Maintained in-house as part of the Group's IT operations.",
     ],
     scope: ["Design", "Development", "Content structure", "Hosting & domains"],
+    stack: ["React 19", "JavaScript (ES6+)", "Tailwind CSS v4", "Framer Motion", "Vite", "React Compiler", "ESLint"],
     featured: true,
   },
   {
