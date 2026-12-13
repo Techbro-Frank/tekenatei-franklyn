@@ -9,7 +9,7 @@ export const profile = {
   titles: [
     "Digital Leader",
     "Lead Product Manager",
-    "Software Engineer",
+    { text: "Full Stack Software Engineer", fit: true },
     "The AI Guy",
     "Business Developer",
     "Operations Leader",
@@ -24,7 +24,7 @@ export const profile = {
 
   /** Short intro used on the home page. */
   intro: [
-    "I am a technical product leader, software engineer and business developer working across three companies in Nigeria and the UAE.",
+    "I am a technical product leader, full stack software engineer and business developer working across three companies in Nigeria and the UAE.",
     "I lead product at Anli, a hospitality management platform I helped build from the ground up. I manage procurement and operations at AVAC Horizons in Dubai, and I run IT and business development at CAADES Group, an oil & gas group in Lagos.",
     "My work sits where technology, business and people meet. I am building toward a life of enterprise, influence and service.",
   ],

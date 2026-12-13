@@ -11,7 +11,7 @@ export const pillars = [
     id: "technology",
     title: "Technology & Engineering",
     description:
-      "A software engineer by training, I build websites and web applications and run the IT behind growing organisations.",
+      "A full stack software engineer by training, I build websites and web applications and run the IT behind growing organisations.",
     points: ["Websites & web applications", "IT infrastructure & Microsoft 365", "Systems, domains & hosting"],
   },
   {

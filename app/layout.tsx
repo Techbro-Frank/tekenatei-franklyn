@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "The Digital Leader",
     "Lead Product Manager",
     "Technical Product Manager",
-    "Software Engineer",
+    "Full Stack Software Engineer",
     "Business Development",
     "Procurement and Operations",
     "Hospitality SaaS",

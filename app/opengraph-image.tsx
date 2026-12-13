@@ -45,7 +45,7 @@ export default async function OpengraphImage() {
             {profile.tagline}
           </div>
           <div style={{ display: "flex", marginTop: 40, color: GOLD, fontSize: 24, letterSpacing: 1 }}>
-            Lead Product Manager · Business Developer · Software Engineer
+            Lead Product Manager · Full Stack Software Engineer
           </div>
         </div>
         <div style={{ display: "flex", width: 420, height: "100%", position: "relative" }}>

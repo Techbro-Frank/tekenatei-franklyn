@@ -7,7 +7,7 @@ export const aboutCopy = {
     eyebrow: "About",
     title: "I build the systems that help businesses, and the people in them, grow.",
     paragraphs: [
-      "I'm Tekenatei Franklyn: a technical product leader, software engineer and business developer. My days move between product roadmaps for a hospitality platform, supplier negotiations for industrial projects, and boardroom decisions for an oil & gas group.",
+      "I'm Tekenatei Franklyn: a technical product leader, full stack software engineer and business developer. My days move between product roadmaps for a hospitality platform, supplier negotiations for industrial projects, and boardroom decisions for an oil & gas group.",
       "That range is deliberate. The best leaders I've studied understand the whole machine: the customer, the code, the commercial model and the supply chain. That's the kind of leader I'm becoming.",
     ],
   },
