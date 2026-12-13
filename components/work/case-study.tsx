@@ -122,6 +122,21 @@ export function CaseStudy({ project, index }: { project: Project; index: number 
                 ))}
               </ul>
             </section>
+            {project.stack && project.stack.length > 0 && (
+              <section>
+                <Label>Built with</Label>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {project.stack.map((s) => (
+                    <li
+                      key={s}
+                      className="rounded-md border border-[color-mix(in_oklab,var(--accent)_35%,var(--border))] bg-[color-mix(in_oklab,var(--accent)_8%,transparent)] px-2.5 py-1 font-mono text-xs text-foreground"
+                    >
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
 
           {project.url && (
