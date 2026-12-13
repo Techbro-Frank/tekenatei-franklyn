@@ -1,28 +1,47 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Eye, EyeOff, Loader2, ShieldAlert } from "lucide-react";
+import { api, ApiError } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 const fieldClass =
   "mt-1.5 w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground/70 transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring sm:text-[0.95rem]";
 
-/**
- * Sign-in form for the private Office. Authentication isn't connected yet, so every
- * attempt ends in a neutral "couldn't verify" message after a short check.
- * TODO(auth): replace the timeout with a real sign-in call.
- */
+/** Only same-site Office paths are allowed as a post-login destination. */
+const safeNext = (next: string | null) => (next && /^\/office(\/|$)/.test(next) ? next : "/office");
+
+/** Sign-in form for the private Office. The API sets an httpOnly session cookie on success. */
 export function LoginForm() {
+  const router = useRouter();
+  const next = safeNext(useSearchParams().get("next"));
   const [showPassword, setShowPassword] = useState(false);
-  const [status, setStatus] = useState<"idle" | "checking" | "denied">("idle");
+  const [status, setStatus] = useState<"idle" | "checking" | "denied" | "success">("idle");
+  const [error, setError] = useState("");
   const [forgot, setForgot] = useState(false);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const data = new FormData(e.currentTarget);
     setStatus("checking");
     setForgot(false);
-    window.setTimeout(() => setStatus("denied"), 1100);
+    try {
+      await api("/auth/login", {
+        method: "POST",
+        json: {
+          email: String(data.get("email") ?? ""),
+          password: String(data.get("password") ?? ""),
+          remember: data.get("remember") === "on",
+        },
+      });
+      setStatus("success");
+      router.replace(next);
+    } catch (err) {
+      setError(err instanceof ApiError && err.status !== 401 ? err.message : "We couldn't verify those details. Please check them and try again.");
+      setStatus("denied");
+    }
   };
 
   return (
@@ -75,14 +94,14 @@ export function LoginForm() {
       </div>
 
       <label className="flex items-center gap-2.5 text-sm text-muted-foreground">
-        <input type="checkbox" name="remember" className="size-4 rounded border-border accent-[var(--primary)]" />
+        <input type="checkbox" name="remember" defaultChecked className="size-4 rounded border-border accent-[var(--primary)]" />
         Keep me signed in on this device
       </label>
 
-      <Button type="submit" size="lg" className="w-full" disabled={status === "checking"}>
-        {status === "checking" ? (
+      <Button type="submit" size="lg" className="w-full" disabled={status === "checking" || status === "success"}>
+        {status === "checking" || status === "success" ? (
           <>
-            <Loader2 className="animate-spin" /> Signing in…
+            <Loader2 className="animate-spin" /> {status === "success" ? "Opening your office…" : "Signing in…"}
           </>
         ) : (
           <>
@@ -95,11 +114,11 @@ export function LoginForm() {
         {status === "denied" && (
           <p className="flex items-start gap-2 rounded-md border border-[color-mix(in_oklab,var(--destructive)_40%,var(--border))] bg-[color-mix(in_oklab,var(--destructive)_8%,transparent)] px-3 py-2.5 text-foreground">
             <ShieldAlert className="mt-0.5 size-4 shrink-0 text-destructive" />
-            We couldn&apos;t verify those details. Please check them and try again.
+            {error}
           </p>
         )}
         {forgot && status !== "denied" && (
-          <p className="text-muted-foreground">Access is by invitation only. Contact the administrator to reset your password.</p>
+          <p className="text-muted-foreground">Access is by invitation only. The password can be reset from the server by the administrator.</p>
         )}
       </div>
     </form>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { CalendarCheck, NotebookPen, Target, TrendingUp } from "lucide-react";
 import { generatePageMetadata } from "@/lib/metadata";
@@ -57,7 +58,9 @@ export default function LoginPage() {
             <h1 className="text-3xl font-semibold">Welcome back</h1>
             <p className="mt-2 text-sm text-muted-foreground">Sign in to continue to your office.</p>
             <div className="mt-8">
-              <LoginForm />
+              <Suspense>
+                <LoginForm />
+              </Suspense>
             </div>
             <p className="mt-6 border-t border-border pt-5 text-xs text-muted-foreground">
               Private area. Access is by invitation only.
