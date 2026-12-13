@@ -1,4 +1,4 @@
-import { type AnyPgColumn, boolean, index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, index, integer, numeric, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 /**
  * The database blueprint (the "schema"). Each pgTable is one table, and each
@@ -92,3 +92,56 @@ export const folders = pgTable(
 
 export type Space = typeof spaces.$inferSelect;
 export type Folder = typeof folders.$inferSelect;
+
+// Library: articles, videos, courses, books, documents and links.
+// A resource can sit in a space and folder (or neither). Uploaded files live
+// in the private Blob store; file_path is the path there.
+export const resources = pgTable(
+  'resources',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    spaceId: uuid('space_id').references(() => spaces.id, { onDelete: 'set null' }),
+    folderId: uuid('folder_id').references(() => folders.id, { onDelete: 'set null' }),
+    kind: text('kind').notNull().default('link'), // article | video | course | book | document | link
+    title: text('title').notNull(),
+    url: text('url'),
+    filePath: text('file_path'),
+    fileName: text('file_name'),
+    fileSize: integer('file_size'),
+    description: text('description'),
+    image: text('image'), // preview picture from the link
+    siteName: text('site_name'),
+    author: text('author'),
+    status: text('status').notNull().default('want'), // want | active | done
+    progress: integer('progress').notNull().default(0), // 0-100, for courses and books
+    notes: text('notes'),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('resources_space_id_idx').on(table.spaceId), index('resources_folder_id_idx').on(table.folderId)],
+);
+
+// Shopping list: things to buy. quantity is how many are wanted, bought how
+// many have been bought so far (they can be bought one at a time).
+export const shoppingItems = pgTable('shopping_items', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  name: text('name').notNull(),
+  category: text('category').notNull().default('Other'),
+  quantity: integer('quantity').notNull().default(1),
+  bought: integer('bought').notNull().default(0),
+  price: numeric('price', { precision: 14, scale: 2, mode: 'number' }), // per item
+  currency: text('currency').notNull().default('NGN'),
+  size: text('size'),
+  url: text('url'), // where to buy it
+  imagePath: text('image_path'), // uploaded or pasted picture (Blob store)
+  imageUrl: text('image_url'), // or a picture from the web
+  notes: text('notes'),
+  priority: text('priority').notNull().default('medium'), // low | medium | high
+  boughtAt: timestamp('bought_at', { withTimezone: true }),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type Resource = typeof resources.$inferSelect;
+export type ShoppingItem = typeof shoppingItems.$inferSelect;
