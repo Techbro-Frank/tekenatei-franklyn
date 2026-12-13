@@ -11,4 +11,6 @@ async function bootstrap() {
   configureApp(app);
   await app.listen(process.env.PORT ?? 3001);
 }
-await bootstrap();
+// No top-level await: Vercel loads this file with require(), which can't load
+// a module that uses top-level await (ERR_REQUIRE_ASYNC_MODULE).
+void bootstrap();
