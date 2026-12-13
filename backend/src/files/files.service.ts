@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { BadRequestException, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
-import { del, issueSignedToken, presignUrl } from '@vercel/blob';
+import { del, issueSignedToken, parseStoreIdFromDelegationToken, presignUrl } from '@vercel/blob';
 
 export const FILE_KINDS = {
   image: { types: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'], maxBytes: 10 * 1024 * 1024 },
@@ -65,7 +65,14 @@ export class FilesService {
       allowedContentTypes: [type],
       maximumSizeInBytes: rule.maxBytes,
     });
-    return { uploadUrl: presignedUrl, path };
+    // The browser sends these with its PUT (the same ones the Blob SDK sends).
+    const headers = {
+      'x-api-version': '13',
+      'x-vercel-blob-access': 'private',
+      'x-content-type': type,
+      'x-vercel-blob-store-id': parseStoreIdFromDelegationToken(signed.delegationToken),
+    };
+    return { uploadUrl: presignedUrl, path, headers };
   }
 
   /** A read link for a stored file, valid for up to an hour. */
