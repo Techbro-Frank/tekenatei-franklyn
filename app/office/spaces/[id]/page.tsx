@@ -7,7 +7,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
-  BookMarked,
+  BookPlus,
   ChevronRight,
   Folder as FolderIcon,
   FolderInput,
@@ -16,6 +16,7 @@ import {
   ListChecks,
   NotebookPen,
   Pencil,
+  Plus,
   Trash2,
 } from "lucide-react";
 import { api } from "@/lib/api";
@@ -24,6 +25,9 @@ import { cn } from "@/lib/utils";
 import { SpaceGlyph } from "@/components/office/space-glyph";
 import { FormActions, Modal, fieldClass } from "@/components/office/modal";
 import { SpaceForm } from "@/components/office/space-form";
+import { ResourceCard } from "@/components/office/resource-card";
+import { ResourceForm } from "@/components/office/resource-form";
+import type { Resource } from "@/lib/library";
 
 type Dialog = { kind: "new"; parentId: string | null } | { kind: "rename"; folder: Folder } | { kind: "move"; folder: Folder } | null;
 
@@ -263,18 +267,18 @@ function SpaceView() {
                 </ul>
               )}
 
-              <h4 className="mt-8 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Filed here</h4>
-              <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+              <FiledResources spaceId={space.id} folderId={selected?.id ?? null} folders={folders} />
+
+              <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
                 {[
-                  { Icon: BookMarked, label: "Resources", note: "Links, videos, PDFs and courses", phase: 4 },
-                  { Icon: NotebookPen, label: "Notes", note: "Documents and notes", phase: 5 },
-                  { Icon: ListChecks, label: "Tasks", note: "Work for this area", phase: 6 },
-                ].map(({ Icon, label, note, phase }) => (
+                  { Icon: NotebookPen, label: "Notes", note: "Documents and notes for this area" },
+                  { Icon: ListChecks, label: "Tasks", note: "Work to do for this area" },
+                ].map(({ Icon, label, note }) => (
                   <div key={label} className="rounded-xl border border-dashed border-border p-4">
                     <Icon className="size-4 text-muted-foreground" />
                     <p className="mt-3 text-sm font-medium">{label}</p>
                     <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>
-                    <p className="mt-3 text-[0.7rem] font-medium text-muted-foreground">Arrives in Phase {phase}</p>
+                    <p className="mt-3 text-[0.7rem] font-medium text-muted-foreground">Coming soon</p>
                   </div>
                 ))}
               </div>
@@ -466,6 +470,62 @@ function FolderFields({
       )}
       <FormActions busy={busy} label={dialog.kind === "new" ? "Create folder" : dialog.kind === "move" ? "Move" : "Save"} onCancel={onClose} error={error} />
     </form>
+  );
+}
+
+/** Library items filed in this space, or in the selected folder and its subfolders. */
+function FiledResources({ spaceId, folderId, folders }: { spaceId: string; folderId: string | null; folders: Folder[] }) {
+  const [items, setItems] = React.useState<Resource[] | null>(null);
+  const [editing, setEditing] = React.useState<Resource | "new" | null>(null);
+
+  React.useEffect(() => {
+    api<{ resources: Resource[] }>(`/resources?spaceId=${spaceId}`).then((r) => setItems(r.resources), () => setItems([]));
+  }, [spaceId]);
+
+  const inside = folderId ? descendantIds(folders, folderId) : null;
+  const shown = (items ?? []).filter((r) => !inside || (r.folderId && inside.has(r.folderId)));
+  const put = (r: Resource) =>
+    setItems((xs) => {
+      const rest = (xs ?? []).filter((x) => x.id !== r.id);
+      return r.spaceId === spaceId ? [r, ...rest] : rest;
+    });
+
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between gap-3">
+        <h4 className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          Library {items && <span className="nums">· {shown.length}</span>}
+        </h4>
+        <button type="button" onClick={() => setEditing("new")} className={btn}>
+          <Plus className="size-4" /> Add resource
+        </button>
+      </div>
+      {items === null ? (
+        <div className="mt-3 h-24 animate-pulse rounded-xl bg-muted/60" />
+      ) : shown.length === 0 ? (
+        <button
+          type="button"
+          onClick={() => setEditing("new")}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground transition-colors hover:border-[var(--space)] hover:text-[var(--space)]"
+        >
+          <BookPlus className="size-4" /> Save an article, video, course, book or PDF here
+        </button>
+      ) : (
+        <ul className="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((r) => (
+            <ResourceCard key={r.id} r={r} onOpen={() => setEditing(r)} />
+          ))}
+        </ul>
+      )}
+      <ResourceForm
+        open={!!editing}
+        onClose={() => setEditing(null)}
+        resource={editing && editing !== "new" ? editing : undefined}
+        defaults={{ spaceId, folderId }}
+        onSaved={put}
+        onDeleted={(id) => setItems((xs) => xs?.filter((x) => x.id !== id) ?? xs)}
+      />
+    </div>
   );
 }
 

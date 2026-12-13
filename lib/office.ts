@@ -8,6 +8,7 @@ import {
   NotebookPen,
   ScrollText,
   Settings,
+  ShoppingBag,
   Target,
   type LucideIcon,
 } from "lucide-react";
@@ -70,14 +71,7 @@ export const officeModules: Record<string, OfficeModule> = {
     label: "Library",
     href: "/office/library",
     Icon: BookMarked,
-    phase: 4,
-    description: "Articles, videos, courses, books and documents you're gathering, with a preview for every link.",
-    features: [
-      "Paste a link and get a preview card automatically",
-      "YouTube videos play inside the card",
-      "Upload PDFs and documents",
-      "Track courses and books: want to read, reading, finished",
-    ],
+    description: "Articles, videos, courses, books and documents, with a preview for every link.",
   },
   notes: {
     id: "notes",
@@ -97,6 +91,13 @@ export const officeModules: Record<string, OfficeModule> = {
     description: "A record of every day: what was done, learned and decided.",
     features: ["Automatic entries as tasks are completed", "Manual entries and a short daily reflection", "Streaks and history"],
   },
+  shopping: {
+    id: "shopping",
+    label: "Shopping list",
+    href: "/office/shopping",
+    Icon: ShoppingBag,
+    description: "Things you want to buy, ticked off one at a time.",
+  },
   settings: { id: "settings", label: "Settings", href: "/office/settings", Icon: Settings, description: "Your account and password." },
 };
 
@@ -105,6 +106,7 @@ export const officeNav: { title: string; items: OfficeModule[] }[] = [
   { title: "Plan", items: [officeModules.tasks, officeModules.calendar, officeModules.goals] },
   { title: "Knowledge", items: [officeModules.spaces, officeModules.library, officeModules.notes] },
   { title: "Track", items: [officeModules.log] },
+  { title: "Personal", items: [officeModules.shopping] },
 ];
 
 /** The module for a pathname (for the top bar title). */

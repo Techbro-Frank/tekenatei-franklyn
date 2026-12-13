@@ -95,7 +95,11 @@ Not listed: MongoDB, which hasn't been used yet.
 - The **space page** shows that space's resources, notes, tasks and progress
   together.
 
-## Phase 4: Library, resources and learning ⬜
+## Phase 4: Library, resources and learning ✅
+
+- **Shopping list** (added at your request): things to buy with a picture (paste, drop or
+  upload), quantity, price, size and shop link; tick them off one at a time.
+
 
 - **Add a link → automatic preview card.** The API reads the page's title,
   description, image and site name. Links to private or internal network
