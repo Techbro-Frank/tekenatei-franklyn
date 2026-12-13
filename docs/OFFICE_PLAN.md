@@ -52,7 +52,7 @@ Not listed: MongoDB, which hasn't been used yet.
 
 ---
 
-## Phase 2: Office foundation, auth and deploy ⬜
+## Phase 2: Office foundation, auth and deploy ✅
 
 - **API live:** deploy `backend/` to Vercel at **`api.tekenateifranklyn.tech`**.
   It shares the main domain, so the login cookie works safely.

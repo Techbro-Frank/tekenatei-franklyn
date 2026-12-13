@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/constants";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { PublicOnly } from "@/components/layout/public-only";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -74,11 +75,15 @@ export default function RootLayout({
             Skip to content
           </a>
           <div className="relative flex min-h-screen flex-col">
-            <Navbar />
+            <PublicOnly>
+              <Navbar />
+            </PublicOnly>
             <main id="content" className="flex-1">
               {children}
             </main>
-            <Footer />
+            <PublicOnly>
+              <Footer />
+            </PublicOnly>
           </div>
         </ThemeProvider>
       </body>
