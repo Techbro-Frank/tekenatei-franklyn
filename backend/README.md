@@ -7,7 +7,7 @@ the work, and talks to the database. Only this API ever touches the database.
 ## Run it on your machine
 
 ```bash
-cd api
+cd backend
 npm install
 npm run start:dev      # starts on http://localhost:3001 and restarts on every save
 ```
@@ -35,6 +35,6 @@ three parts: a module, a controller and a service.
 ## Deployment
 
 The API deploys to its own Vercel project (`tekenatei-franklyn-api`) whose Root
-Directory is set to `api`. Vercel detects NestJS and needs no extra config.
+Directory is set to `backend`. Vercel detects NestJS and needs no extra config.
 The database connection string comes from the `DATABASE_URL` environment
 variable, which Vercel adds once the Neon database is connected to that project.
