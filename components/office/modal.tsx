@@ -10,11 +10,14 @@ export function Modal({
   onClose,
   title,
   children,
+  wide,
 }: {
   open: boolean;
   onClose: () => void;
   title: string;
   children: React.ReactNode;
+  /** For video and large content. */
+  wide?: boolean;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
 
@@ -52,10 +55,10 @@ export function Modal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="relative max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-card p-5 shadow-2xl sm:max-w-lg sm:rounded-2xl sm:p-6"
+            className={`relative max-h-[90vh] w-full overflow-y-auto rounded-t-2xl border border-border bg-card p-5 shadow-2xl sm:rounded-2xl sm:p-6 ${wide ? "sm:max-w-4xl" : "sm:max-w-lg"}`}
           >
             <div className="mb-5 flex items-center justify-between gap-4">
-              <h2 className="text-lg font-semibold">{title}</h2>
+              <h2 className="min-w-0 truncate text-lg font-semibold">{title}</h2>
               <button
                 type="button"
                 onClick={onClose}
