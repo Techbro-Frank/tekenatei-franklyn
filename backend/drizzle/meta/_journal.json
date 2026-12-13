@@ -8,6 +8,13 @@
       "when": 1797169684199,
       "tag": "0000_create_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797173095835,
+      "tag": "0001_auth",
+      "breakpoints": true
     }
   ]
 }
