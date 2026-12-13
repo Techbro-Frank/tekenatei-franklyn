@@ -58,7 +58,7 @@ Not listed: MongoDB, which hasn't been used yet.
   It shares the main domain, so the login cookie works safely.
 - **Owner account:**
   - a `users` table, seeded once with `frankiperezi99@gmail.com`
-  - only an **Argon2 hash** of the password is stored; the password itself is
+  - only a **scrypt hash** of the password is stored; the password itself is
     never in code, git or files
   - no sign-up page: only this account can ever log in
 - **Login and sessions:**

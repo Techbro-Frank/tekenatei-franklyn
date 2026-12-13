@@ -28,7 +28,7 @@ export type Message = typeof messages.$inferSelect;
 export type NewMessage = typeof messages.$inferInsert;
 
 // The Office owner account. There is no sign-up: the one account is created
-// with `npm run owner:create`. Only an Argon2 hash of the password is stored.
+// with `npm run owner:create`. Only a scrypt hash of the password is stored.
 export const users = pgTable('users', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: text('email').notNull().unique(),

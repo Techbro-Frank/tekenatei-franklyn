@@ -3,9 +3,9 @@
 //   OWNER_EMAIL=you@example.com OWNER_PASSWORD='...' npm run owner:create
 //
 // The password is only read from the environment for this one run; only its
-// Argon2 hash is written to the database.
+// scrypt hash (same format as src/auth/password.ts) is written to the database.
+import { randomBytes, scryptSync } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { hash } from '@node-rs/argon2';
 import pg from 'pg';
 
 if (existsSync('.env')) process.loadEnvFile('.env');
@@ -24,7 +24,12 @@ if (!url) {
   process.exit(1);
 }
 
-const passwordHash = await hash(password, { memoryCost: 19456, timeCost: 2, parallelism: 1 });
+const N = 2 ** 16;
+const R = 8;
+const P = 1;
+const salt = randomBytes(16);
+const key = scryptSync(password, salt, 64, { N, r: R, p: P, maxmem: 256 * N * R + 32 * 1024 * 1024 });
+const passwordHash = ['scrypt', N, R, P, salt.toString('base64'), key.toString('base64')].join('$');
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 const { rows } = await client.query(
