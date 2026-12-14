@@ -5,7 +5,7 @@ import { FileUp, Link2, Loader2, Trash2 } from "lucide-react";
 import { api } from "@/lib/api";
 import { formatBytes, uploadFile } from "@/lib/files";
 import { kinds, tracksProgress, type LinkPreview, type Resource, type ResourceKind, type ResourceStatus } from "@/lib/library";
-import { childrenOf, type Folder, type Space } from "@/lib/spaces";
+import { folderOptions, type Folder, type Space } from "@/lib/spaces";
 import { cn } from "@/lib/utils";
 import { FormActions, Modal, fieldClass } from "./modal";
 
@@ -330,17 +330,4 @@ function Fields({
       <FormActions busy={busy || uploading} label={r ? "Save" : "Add"} onCancel={onClose} error={error} />
     </form>
   );
-}
-
-/** Folders as an indented list for a <select>. */
-function folderOptions(folders: Folder[]) {
-  const out: { id: string; label: string }[] = [];
-  const walk = (parent: string | null, depth: number) => {
-    for (const f of childrenOf(folders, parent)) {
-      out.push({ id: f.id, label: `${"   ".repeat(depth)}${f.name}` });
-      walk(f.id, depth + 1);
-    }
-  };
-  walk(null, 0);
-  return out;
 }

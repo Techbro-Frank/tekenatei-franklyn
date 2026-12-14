@@ -78,9 +78,7 @@ export const officeModules: Record<string, OfficeModule> = {
     label: "Notes",
     href: "/office/notes",
     Icon: NotebookPen,
-    phase: 5,
     description: "Your private notebook: documents for every space, and a quick notepad.",
-    features: ["A clean editor with headings, checklists and code", "Autosave as you type", "Documents in any space or folder", "Quick scratch notes"],
   },
   log: {
     id: "log",

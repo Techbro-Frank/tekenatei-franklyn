@@ -102,3 +102,16 @@ export function pathTo(folders: Folder[], id: string | null) {
   for (let at = id ? byId.get(id) : undefined; at; at = at.parentId ? byId.get(at.parentId) : undefined) path.unshift(at);
   return path;
 }
+
+/** Folders as an indented list for a <select>. */
+export function folderOptions(folders: Folder[]) {
+  const out: { id: string; label: string }[] = [];
+  const walk = (parent: string | null, depth: number) => {
+    for (const f of childrenOf(folders, parent)) {
+      out.push({ id: f.id, label: `${"\u00a0\u00a0\u00a0".repeat(depth)}${f.name}` });
+      walk(f.id, depth + 1);
+    }
+  };
+  walk(null, 0);
+  return out;
+}

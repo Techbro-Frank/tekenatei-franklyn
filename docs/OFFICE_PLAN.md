@@ -122,7 +122,7 @@ Not listed: MongoDB, which hasn't been used yet.
   - grid of preview cards, or a list
   - tags
 
-## Phase 5: Notes, documents and notepads ⬜
+## Phase 5: Notes, documents and notepads ✅
 
 - **Rich document editor:**
   - title

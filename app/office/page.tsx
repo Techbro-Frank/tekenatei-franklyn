@@ -23,7 +23,7 @@ const roadmap = [
   { phase: 2, label: "Foundation, sign-in & inbox", done: true },
   { phase: 3, label: "Spaces & folders", done: true },
   { phase: 4, label: "Library, learning & shopping list", done: true },
-  { phase: 5, label: "Notes & documents" },
+  { phase: 5, label: "Notes & documents", done: true },
   { phase: 6, label: "Tasks & calendar" },
   { phase: 7, label: "Goals, progress & daily log" },
   { phase: 8, label: "Search, reminders & polish" },

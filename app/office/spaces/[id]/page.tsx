@@ -28,6 +28,7 @@ import { SpaceForm } from "@/components/office/space-form";
 import { ResourceCard } from "@/components/office/resource-card";
 import { ResourceForm } from "@/components/office/resource-form";
 import type { Resource } from "@/lib/library";
+import { noteTitle, whenEdited, type NoteSummary } from "@/lib/notes";
 
 type Dialog = { kind: "new"; parentId: string | null } | { kind: "rename"; folder: Folder } | { kind: "move"; folder: Folder } | null;
 
@@ -269,18 +270,12 @@ function SpaceView() {
 
               <FiledResources spaceId={space.id} folderId={selected?.id ?? null} folders={folders} />
 
-              <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
-                {[
-                  { Icon: NotebookPen, label: "Notes", note: "Documents and notes for this area" },
-                  { Icon: ListChecks, label: "Tasks", note: "Work to do for this area" },
-                ].map(({ Icon, label, note }) => (
-                  <div key={label} className="rounded-xl border border-dashed border-border p-4">
-                    <Icon className="size-4 text-muted-foreground" />
-                    <p className="mt-3 text-sm font-medium">{label}</p>
-                    <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>
-                    <p className="mt-3 text-[0.7rem] font-medium text-muted-foreground">Coming soon</p>
-                  </div>
-                ))}
+              <FiledNotes spaceId={space.id} folderId={selected?.id ?? null} folders={folders} />
+
+              <div className="mt-8 rounded-xl border border-dashed border-border p-4">
+                <ListChecks className="size-4 text-muted-foreground" />
+                <p className="mt-3 text-sm font-medium">Tasks</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">Work to do for this area · coming soon</p>
               </div>
             </div>
           </motion.section>
@@ -525,6 +520,66 @@ function FiledResources({ spaceId, folderId, folders }: { spaceId: string; folde
         onSaved={put}
         onDeleted={(id) => setItems((xs) => xs?.filter((x) => x.id !== id) ?? xs)}
       />
+    </div>
+  );
+}
+
+/** Notes filed in this space, or in the selected folder and its subfolders. */
+function FiledNotes({ spaceId, folderId, folders }: { spaceId: string; folderId: string | null; folders: Folder[] }) {
+  const router = useRouter();
+  const [items, setItems] = React.useState<NoteSummary[] | null>(null);
+
+  React.useEffect(() => {
+    api<{ notes: NoteSummary[] }>(`/notes?spaceId=${spaceId}`).then((r) => setItems(r.notes), () => setItems([]));
+  }, [spaceId]);
+
+  const inside = folderId ? descendantIds(folders, folderId) : null;
+  const shown = (items ?? []).filter((n) => !inside || (n.folderId && inside.has(n.folderId)));
+
+  const create = async () => {
+    const { note } = await api<{ note: { id: string } }>("/notes", { method: "POST", json: { spaceId, folderId } });
+    router.push(`/office/notes?n=${note.id}`);
+  };
+
+  return (
+    <div className="mt-8">
+      <div className="flex items-center justify-between gap-3">
+        <h4 className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          Notes {items && <span className="nums">· {shown.length}</span>}
+        </h4>
+        <button type="button" onClick={create} className={btn}>
+          <Plus className="size-4" /> New note
+        </button>
+      </div>
+      {items === null ? (
+        <div className="mt-3 h-16 animate-pulse rounded-xl bg-muted/60" />
+      ) : shown.length === 0 ? (
+        <button
+          type="button"
+          onClick={create}
+          className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground transition-colors hover:border-[var(--space)] hover:text-[var(--space)]"
+        >
+          <NotebookPen className="size-4" /> Write a note {folderId ? "in this folder" : "for this space"}
+        </button>
+      ) : (
+        <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+          {shown.map((n) => (
+            <li key={n.id}>
+              <Link
+                href={`/office/notes?n=${n.id}`}
+                className="block rounded-xl border border-border bg-background p-3.5 transition-all hover:-translate-y-px hover:border-[color-mix(in_oklab,var(--space)_50%,var(--border))]"
+              >
+                <span className="flex items-center gap-1.5">
+                  <NotebookPen className="size-3.5 shrink-0 text-[var(--space)]" />
+                  <span className="truncate text-sm font-medium">{noteTitle(n)}</span>
+                </span>
+                <span className="mt-1 line-clamp-2 text-xs text-muted-foreground">{n.preview || "Empty"}</span>
+                <span className="mt-1.5 block text-[0.7rem] text-muted-foreground">Edited {whenEdited(n.updatedAt)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
