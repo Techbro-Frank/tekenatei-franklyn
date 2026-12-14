@@ -167,3 +167,58 @@ export const notes = pgTable(
 );
 
 export type Note = typeof notes.$inferSelect;
+
+// People tasks can be for: yourself (is_self) plus anyone you support, like the Chairman.
+export const people = pgTable('people', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  name: text('name').notNull(),
+  color: text('color').notNull().default('blue'),
+  isSelf: boolean('is_self').notNull().default(false),
+  position: integer('position').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+// Tasks and calendar events in one table. A task has an optional date/time and
+// duration; an event has a start and end. Repeating items keep one row: a
+// finished repeating task moves on to its next date.
+export const tasks = pgTable(
+  'tasks',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    kind: text('kind').notNull().default('task'), // task | event
+    title: text('title').notNull(),
+    description: text('description'),
+    personId: uuid('person_id').references(() => people.id, { onDelete: 'set null' }),
+    spaceId: uuid('space_id').references(() => spaces.id, { onDelete: 'set null' }),
+    priority: text('priority').notNull().default('medium'), // low | medium | high
+    status: text('status').notNull().default('todo'), // todo | active | done
+    startAt: timestamp('start_at', { withTimezone: true }),
+    endAt: timestamp('end_at', { withTimezone: true }),
+    allDay: boolean('all_day').notNull().default(true),
+    repeat: text('repeat').notNull().default('none'), // none | daily | weekdays | weekly | monthly
+    repeatUntil: timestamp('repeat_until', { withTimezone: true }),
+    remindMinutes: integer('remind_minutes'), // minutes before start; null = no reminder
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('tasks_start_at_idx').on(table.startAt), index('tasks_status_idx').on(table.status)],
+);
+
+// A record of every finished task (repeating ones too), for the daily log.
+export const taskCompletions = pgTable(
+  'task_completions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    taskId: uuid('task_id').references(() => tasks.id, { onDelete: 'set null' }),
+    title: text('title').notNull(),
+    personId: uuid('person_id').references(() => people.id, { onDelete: 'set null' }),
+    spaceId: uuid('space_id').references(() => spaces.id, { onDelete: 'set null' }),
+    dueAt: timestamp('due_at', { withTimezone: true }),
+    completedAt: timestamp('completed_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('task_completions_completed_at_idx').on(table.completedAt)],
+);
+
+export type Person = typeof people.$inferSelect;
+export type Task = typeof tasks.$inferSelect;
