@@ -18,10 +18,7 @@ export interface OfficeModule {
   label: string;
   href: string;
   Icon: LucideIcon;
-  /** Build phase in docs/OFFICE_PLAN.md; undefined = live now. */
-  phase?: number;
   description: string;
-  features?: string[];
 }
 
 export const officeModules: Record<string, OfficeModule> = {

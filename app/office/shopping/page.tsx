@@ -9,6 +9,7 @@ import { categories, currencies, money, sortItems, type ShoppingItem } from "@/l
 import { cn } from "@/lib/utils";
 import { FormActions, Modal, fieldClass } from "@/components/office/modal";
 import { ImagePicker, noImage, type PickedImage } from "@/components/office/image-picker";
+import { useOpenParam } from "@/lib/use-open-param";
 
 type Filter = "todo" | "bought" | "all";
 
@@ -18,6 +19,12 @@ export default function ShoppingPage() {
   const [filter, setFilter] = React.useState<Filter>("todo");
   const [category, setCategory] = React.useState<string | null>(null);
   const [editing, setEditing] = React.useState<ShoppingItem | "new" | null>(null);
+
+  useOpenParam(items, (id) => {
+    const found = items?.find((x) => x.id === id);
+    if (found) setEditing(found);
+    return !!found;
+  });
 
   React.useEffect(() => {
     api<{ items: ShoppingItem[] }>("/shopping")

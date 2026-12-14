@@ -11,9 +11,12 @@ import { dateInput, fromInputs, tasksChanged, type Task } from "@/lib/tasks";
 import { cn } from "@/lib/utils";
 import { FormActions, Modal, fieldClass } from "@/components/office/modal";
 import { ProgressRing } from "@/components/office/progress-ring";
+import { useOpenParam } from "@/lib/use-open-param";
+import { useSearchParams } from "next/navigation";
 
 export default function GoalsPage() {
-  const [year, setYear] = React.useState(defaultYear);
+  const wantedYear = Number(useSearchParams().get("year")) || null;
+  const [year, setYear] = React.useState(() => wantedYear ?? defaultYear());
   const [goals, setGoals] = React.useState<Goal[] | null>(null);
   const [years, setYears] = React.useState<number[]>([]);
   const [spaces, setSpaces] = React.useState<Space[]>([]);
@@ -21,6 +24,14 @@ export default function GoalsPage() {
   const [creating, setCreating] = React.useState(false);
   const [openId, setOpenId] = React.useState<string | null>(null);
   const [showDropped, setShowDropped] = React.useState(false);
+  useOpenParam(goals, (id) => {
+    if (goals?.some((g) => g.id === id)) {
+      setOpenId(id);
+      return true;
+    }
+    if (wantedYear && wantedYear !== year) setYear(wantedYear);
+    return false;
+  });
 
   React.useEffect(() => {
     api<{ goals: Goal[]; years: number[] }>(`/goals?year=${year}`)
@@ -298,8 +309,10 @@ function GoalDetail({ goal: g, spaces, onChange, onDeleted }: { goal: Goal; spac
     setError("");
     try {
       onChange((await p).goal);
+      return true;
     } catch (e) {
       setError((e as Error).message);
+      return false;
     }
   };
   const patch = (json: object) => run(api<{ goal: Goal }>(`/goals/${g.id}`, { method: "PATCH", json }));
@@ -409,7 +422,11 @@ function GoalDetail({ goal: g, spaces, onChange, onDeleted }: { goal: Goal; spac
             <li key={m.id} className="group flex items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-muted/50">
               <button
                 type="button"
-                onClick={() => void run(api(`/milestones/${m.id}`, { method: "PATCH", json: { done: !m.done } }))}
+                onClick={() => {
+                  // Tick at once; the saved goal (with its new progress) replaces it a moment later.
+                  onChange({ ...g, milestones: g.milestones.map((x) => (x.id === m.id ? { ...x, done: !m.done } : x)) });
+                  void run(api(`/milestones/${m.id}`, { method: "PATCH", json: { done: !m.done } })).then((ok) => ok || refresh());
+                }}
                 aria-label={m.done ? "Mark not done" : "Mark done"}
                 className={cn("flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors", m.done ? "border-emerald-500 bg-emerald-500 text-white" : "border-border hover:border-emerald-500")}
               >

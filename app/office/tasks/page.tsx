@@ -11,6 +11,7 @@ import { Modal } from "@/components/office/modal";
 import { TaskForm } from "@/components/office/task-form";
 import { TaskRow } from "@/components/office/task-row";
 import { usePlanner } from "@/components/office/use-planner";
+import { useOpenParam } from "@/lib/use-open-param";
 
 type When = "today" | "tomorrow" | "none";
 const noop = () => () => {};
@@ -21,6 +22,12 @@ export default function TasksPage() {
   const [error, setError] = React.useState("");
   const [personFilter, setPersonFilter] = React.useState<string>("all");
   const [editing, setEditing] = React.useState<Task | "new" | null>(null);
+
+  useOpenParam(tasks, (id) => {
+    const found = tasks?.find((x) => x.id === id);
+    if (found) setEditing(found);
+    return !!found;
+  });
   const [managing, setManaging] = React.useState(false);
   const [quick, setQuick] = React.useState("");
   const [when, setWhen] = React.useState<When>("today");

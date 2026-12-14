@@ -4,13 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Loader2, LogOut, Menu, X } from "lucide-react";
+import { ArrowUpRight, Loader2, LogOut, Menu, Search, X } from "lucide-react";
 import { api, ApiError, type InboxMessage, type OfficeUser } from "@/lib/api";
 import { moduleForPath, officeModules, officeNav, type OfficeModule } from "@/lib/office";
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { OfficeContext } from "./office-context";
 import { Reminders } from "./reminders";
+import { CommandPalette } from "./command-palette";
 
 const initials = (name: string) =>
   name
@@ -45,10 +46,6 @@ function NavItem({ item, active, badge, onNavigate }: { item: OfficeModule; acti
       {badge ? (
         <span className="nums relative rounded-full bg-accent px-1.5 py-0.5 text-[0.7rem] font-semibold leading-none text-accent-foreground">
           {badge}
-        </span>
-      ) : item.phase ? (
-        <span className="relative rounded border border-border px-1.5 py-0.5 text-[0.65rem] font-medium uppercase tracking-wider text-muted-foreground/80">
-          P{item.phase}
         </span>
       ) : null}
     </Link>
@@ -129,6 +126,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
   const [unread, setUnread] = React.useState(0);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [signingOut, setSigningOut] = React.useState(false);
+  const [searchOpen, setSearchOpen] = React.useState(false);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -191,6 +189,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
   return (
     <OfficeContext.Provider value={ctx}>
       <Reminders />
+      <CommandPalette open={searchOpen} onOpenChange={setSearchOpen} />
       <div className="min-h-screen bg-[color-mix(in_oklab,var(--muted)_35%,var(--background))]">
         {/* Desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-card lg:block">
@@ -250,6 +249,16 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
                 <current.Icon className="hidden size-5 shrink-0 text-accent sm:block" />
                 <h1 className="truncate font-display text-xl font-semibold">{current.label}</h1>
               </div>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="Search (Ctrl K)"
+                className="flex h-10 items-center gap-2 rounded-md text-muted-foreground transition-colors hover:text-foreground max-sm:w-10 max-sm:justify-center max-sm:hover:bg-muted sm:w-56 sm:border sm:border-border sm:bg-card sm:px-3 sm:text-sm sm:hover:border-[color-mix(in_oklab,var(--accent)_40%,var(--border))]"
+              >
+                <Search className="size-4 shrink-0" />
+                <span className="hidden flex-1 text-left sm:block">Search…</span>
+                <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-sans text-[0.65rem] font-medium sm:block">⌘K</kbd>
+              </button>
               <Link
                 href="/"
                 className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
@@ -268,7 +277,9 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
           >
-            <div className="mx-auto max-w-6xl">{children}</div>
+            <div className="mx-auto max-w-6xl">
+              <React.Suspense>{children}</React.Suspense>
+            </div>
           </motion.div>
         </div>
       </div>

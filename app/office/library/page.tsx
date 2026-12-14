@@ -9,6 +9,7 @@ import type { Space } from "@/lib/spaces";
 import { cn } from "@/lib/utils";
 import { ResourceCard } from "@/components/office/resource-card";
 import { ResourceForm } from "@/components/office/resource-form";
+import { useOpenParam } from "@/lib/use-open-param";
 
 export default function LibraryPage() {
   const [items, setItems] = React.useState<Resource[] | null>(null);
@@ -19,6 +20,12 @@ export default function LibraryPage() {
   const [spaceId, setSpaceId] = React.useState("");
   const [query, setQuery] = React.useState("");
   const [editing, setEditing] = React.useState<Resource | "new" | null>(null);
+
+  useOpenParam(items, (id) => {
+    const found = items?.find((x) => x.id === id);
+    if (found) setEditing(found);
+    return !!found;
+  });
 
   React.useEffect(() => {
     api<{ resources: Resource[] }>("/resources")
