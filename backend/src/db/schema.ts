@@ -115,6 +115,7 @@ export const resources = pgTable(
     status: text('status').notNull().default('want'), // want | active | done
     progress: integer('progress').notNull().default(0), // 0-100, for courses and books
     notes: text('notes'),
+    goalId: uuid('goal_id').references((): AnyPgColumn => goals.id, { onDelete: 'set null' }),
     finishedAt: timestamp('finished_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -198,6 +199,7 @@ export const tasks = pgTable(
     repeat: text('repeat').notNull().default('none'), // none | daily | weekdays | weekly | monthly
     repeatUntil: timestamp('repeat_until', { withTimezone: true }),
     remindMinutes: integer('remind_minutes'), // minutes before start; null = no reminder
+    goalId: uuid('goal_id').references((): AnyPgColumn => goals.id, { onDelete: 'set null' }),
     completedAt: timestamp('completed_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
@@ -222,3 +224,60 @@ export const taskCompletions = pgTable(
 
 export type Person = typeof people.$inferSelect;
 export type Task = typeof tasks.$inferSelect;
+
+// Yearly goals. Progress comes from milestones, linked tasks and linked
+// courses/books; `progress` is only used when a goal has none of those.
+export const goals = pgTable(
+  'goals',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    year: integer('year').notNull(),
+    title: text('title').notNull(),
+    description: text('description'),
+    spaceId: uuid('space_id').references(() => spaces.id, { onDelete: 'set null' }),
+    priority: text('priority').notNull().default('medium'), // high | medium | low
+    status: text('status').notNull().default('active'), // active | achieved | dropped
+    progress: integer('progress').notNull().default(0),
+    targetDate: timestamp('target_date', { withTimezone: true }),
+    position: integer('position').notNull().default(0),
+    achievedAt: timestamp('achieved_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('goals_year_idx').on(table.year)],
+);
+
+export const milestones = pgTable('milestones', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  goalId: uuid('goal_id')
+    .notNull()
+    .references(() => goals.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  done: boolean('done').notNull().default(false),
+  doneAt: timestamp('done_at', { withTimezone: true }),
+  position: integer('position').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+// The daily log: a reflection and mood per day (day = YYYY-MM-DD, local time),
+// plus any number of manual entries.
+export const days = pgTable('days', {
+  day: text('day').primaryKey(),
+  reflection: text('reflection').notNull().default(''),
+  mood: integer('mood'), // 1-5
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const logEntries = pgTable(
+  'log_entries',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    day: text('day').notNull(),
+    text: text('text').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('log_entries_day_idx').on(table.day)],
+);
+
+export type Goal = typeof goals.$inferSelect;
+export type Milestone = typeof milestones.$inferSelect;

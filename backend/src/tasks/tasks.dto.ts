@@ -18,6 +18,7 @@ class TaskFields {
   @IsOptional() @IsIn(REPEATS) repeat?: string;
   @IsOptional() @Type(() => Date) @IsDate() repeatUntil?: Date | null;
   @IsOptional() @IsInt() @Min(0) @Max(60 * 24 * 7) remindMinutes?: number | null;
+  @IsOptional() @IsUUID() goalId?: string | null;
 }
 
 export class CreateTaskDto extends TaskFields {
@@ -33,6 +34,7 @@ export class ListTasksQuery {
   @IsOptional() @Type(() => Date) @IsDate() from?: Date;
   @IsOptional() @Type(() => Date) @IsDate() to?: Date;
   @IsOptional() @IsUUID() spaceId?: string;
+  @IsOptional() @IsUUID() goalId?: string;
 }
 
 export class PersonDto {

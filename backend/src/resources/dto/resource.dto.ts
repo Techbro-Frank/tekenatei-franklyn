@@ -21,6 +21,7 @@ class ResourceFields {
   @IsOptional() @IsIn(RESOURCE_STATUSES) status?: string;
   @IsOptional() @IsInt() @Min(0) @Max(100) progress?: number;
   @IsOptional() @IsString() @MaxLength(20000) notes?: string | null;
+  @IsOptional() @IsUUID() goalId?: string | null;
 }
 
 export class CreateResourceDto extends ResourceFields {

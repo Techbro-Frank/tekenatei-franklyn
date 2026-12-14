@@ -10,9 +10,11 @@ import { ResourcesModule } from './resources/resources.module.js';
 import { ShoppingModule } from './shopping/shopping.module.js';
 import { NotesModule } from './notes/notes.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
+import { GoalsModule } from './goals/goals.module.js';
+import { LogModule } from './log/log.module.js';
 
 @Module({
-  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule],
+  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule],
   controllers: [AppController],
   providers: [AppService],
 })

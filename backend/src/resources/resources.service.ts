@@ -116,6 +116,7 @@ export class ResourcesService {
       siteName: d.siteName,
       author: d.author,
       notes: d.notes,
+      goalId: d.goalId,
     };
   }
 }

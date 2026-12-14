@@ -56,6 +56,7 @@ export class TasksService {
   list(q: ListTasksQuery) {
     const where: SQL[] = [];
     if (q.spaceId) where.push(eq(tasks.spaceId, q.spaceId));
+    if (q.goalId) where.push(eq(tasks.goalId, q.goalId));
     if (q.from && q.to) {
       where.push(
         or(
@@ -196,6 +197,7 @@ export class TasksService {
       repeat: d.repeat,
       repeatUntil: d.repeatUntil,
       remindMinutes: d.remindMinutes,
+      goalId: d.goalId,
     };
   }
 }
