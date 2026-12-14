@@ -500,3 +500,42 @@ details.disclosure > summary::-webkit-details-marker {
     flex-wrap: wrap;
   }
 }
+
+/* ── Office notes editor ─────────────────────────────────────────────── */
+.note-content {
+  outline: none;
+  min-height: 50vh;
+  font-size: 1rem;
+  line-height: 1.75;
+  max-width: 48rem;
+}
+.note-content > * + * { margin-top: 0.75em; }
+.note-content h1, .note-content h2, .note-content h3 { font-family: var(--font-display, inherit); font-weight: 600; line-height: 1.25; margin-top: 1.4em; }
+.note-content h1 { font-size: 1.9rem; }
+.note-content h2 { font-size: 1.45rem; }
+.note-content h3 { font-size: 1.15rem; }
+.note-content > :first-child { margin-top: 0; }
+.note-content a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.note-content ul { list-style: disc; padding-left: 1.4rem; }
+.note-content ol { list-style: decimal; padding-left: 1.4rem; }
+.note-content li > p { margin: 0; }
+.note-content li + li { margin-top: 0.2em; }
+.note-content blockquote { border-left: 3px solid var(--accent); padding-left: 1rem; color: var(--muted-foreground); font-style: italic; }
+.note-content code { background: var(--muted); border-radius: 0.35rem; padding: 0.1em 0.35em; font-size: 0.88em; font-family: var(--font-mono, ui-monospace, monospace); }
+.note-content pre { background: var(--muted); border: 1px solid var(--border); border-radius: 0.75rem; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.88rem; line-height: 1.6; }
+.note-content pre code { background: none; padding: 0; font-size: inherit; }
+.note-content hr { border: 0; border-top: 1px solid var(--border); margin: 1.6em 0; }
+.note-content ul[data-type="taskList"] { list-style: none; padding-left: 0.2rem; }
+.note-content ul[data-type="taskList"] li { display: flex; gap: 0.6rem; align-items: flex-start; }
+.note-content ul[data-type="taskList"] li > label { margin-top: 0.32em; flex-shrink: 0; user-select: none; }
+.note-content ul[data-type="taskList"] li > label input { width: 1rem; height: 1rem; accent-color: var(--accent); cursor: pointer; }
+.note-content ul[data-type="taskList"] li > div { flex: 1; min-width: 0; }
+.note-content ul[data-type="taskList"] li[data-checked="true"] > div { color: var(--muted-foreground); text-decoration: line-through; }
+.note-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+  opacity: 0.7;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
