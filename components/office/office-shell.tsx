@@ -10,6 +10,7 @@ import { moduleForPath, officeModules, officeNav, type OfficeModule } from "@/li
 import { cn } from "@/lib/utils";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { OfficeContext } from "./office-context";
+import { Reminders } from "./reminders";
 
 const initials = (name: string) =>
   name
@@ -189,6 +190,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
 
   return (
     <OfficeContext.Provider value={ctx}>
+      <Reminders />
       <div className="min-h-screen bg-[color-mix(in_oklab,var(--muted)_35%,var(--background))]">
         {/* Desktop sidebar */}
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-card lg:block">
