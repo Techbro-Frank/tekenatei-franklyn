@@ -151,7 +151,7 @@ Not listed: MongoDB, which hasn't been used yet.
   - drag to reschedule
   - overdue and done items clearly marked
 - **Reminders:** in-browser notifications while the site is open. Email
-  reminders also arrive by email.
+  reminders too, from Phase 8.
 - **Recurring tasks**, for example daily, weekdays or weekly.
 
 ## Phase 7: Goals, progress and daily log ✅
