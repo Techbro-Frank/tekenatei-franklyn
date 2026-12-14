@@ -8,9 +8,10 @@ import { SpacesModule } from './spaces/spaces.module.js';
 import { FilesModule } from './files/files.module.js';
 import { ResourcesModule } from './resources/resources.module.js';
 import { ShoppingModule } from './shopping/shopping.module.js';
+import { NotesModule } from './notes/notes.module.js';
 
 @Module({
-  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule],
+  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -145,3 +145,25 @@ export const shoppingItems = pgTable('shopping_items', {
 
 export type Resource = typeof resources.$inferSelect;
 export type ShoppingItem = typeof shoppingItems.$inferSelect;
+
+// Notes: rich documents (HTML from the editor) filed in a space/folder, plus
+// one plain-text notepad (kind = 'notepad'). `text` is a plain copy for search
+// and previews.
+export const notes = pgTable(
+  'notes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    kind: text('kind').notNull().default('doc'), // doc | notepad
+    spaceId: uuid('space_id').references(() => spaces.id, { onDelete: 'set null' }),
+    folderId: uuid('folder_id').references(() => folders.id, { onDelete: 'set null' }),
+    title: text('title').notNull().default(''),
+    content: text('content').notNull().default(''),
+    text: text('text').notNull().default(''),
+    pinned: boolean('pinned').notNull().default(false),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('notes_space_id_idx').on(table.spaceId), index('notes_updated_at_idx').on(table.updatedAt)],
+);
+
+export type Note = typeof notes.$inferSelect;

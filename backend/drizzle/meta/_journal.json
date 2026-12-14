@@ -29,6 +29,13 @@
       "when": 1797186684561,
       "tag": "0003_library_shopping",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797225567959,
+      "tag": "0004_notes",
+      "breakpoints": true
     }
   ]
 }
