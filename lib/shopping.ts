@@ -18,7 +18,7 @@ export interface ShoppingItem {
 }
 
 export const categories = ["Clothing", "Underwear & socks", "Shoes", "Watches & accessories", "Grooming", "Electronics", "Home", "Books", "Other"];
-export const currencies = ["NGN", "USD", "GBP", "EUR"];
+export const currencies = ["NGN", "AED", "USD", "CNY", "GBP", "EUR"];
 
 export const money = (n: number, currency: string) =>
   new Intl.NumberFormat("en-NG", { style: "currency", currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);

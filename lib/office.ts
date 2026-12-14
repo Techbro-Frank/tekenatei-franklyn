@@ -10,6 +10,7 @@ import {
   Settings,
   ShoppingBag,
   Target,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
@@ -73,6 +74,13 @@ export const officeModules: Record<string, OfficeModule> = {
     Icon: ScrollText,
     description: "A record of every day: what was done, learned and decided.",
   },
+  expenses: {
+    id: "expenses",
+    label: "Expenses",
+    href: "/office/expenses",
+    Icon: Wallet,
+    description: "Every naira you spend, by month and year, with an analysis of where it goes.",
+  },
   shopping: {
     id: "shopping",
     label: "Shopping list",
@@ -88,7 +96,7 @@ export const officeNav: { title: string; items: OfficeModule[] }[] = [
   { title: "Plan", items: [officeModules.tasks, officeModules.calendar, officeModules.goals] },
   { title: "Knowledge", items: [officeModules.spaces, officeModules.library, officeModules.notes] },
   { title: "Track", items: [officeModules.log] },
-  { title: "Personal", items: [officeModules.shopping] },
+  { title: "Personal", items: [officeModules.expenses, officeModules.shopping] },
 ];
 
 /** The module for a pathname (for the top bar title). */
