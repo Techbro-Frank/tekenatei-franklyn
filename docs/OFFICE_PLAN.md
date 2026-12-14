@@ -151,7 +151,7 @@ Not listed: MongoDB, which hasn't been used yet.
   - drag to reschedule
   - overdue and done items clearly marked
 - **Reminders:** in-browser notifications while the site is open. Email
-  reminders come in Phase 8.
+  reminders also arrive by email.
 - **Recurring tasks**, for example daily, weekdays or weekly.
 
 ## Phase 7: Goals, progress and daily log ✅
@@ -174,7 +174,7 @@ Not listed: MongoDB, which hasn't been used yet.
   - streaks
   - new contact messages
 
-## Phase 8: Polish and extras ⬜
+## Phase 8: Polish and extras ✅
 
 - **⌘K global search** across everything.
 - Transitions and empty states everywhere; mobile and tablet checks.
@@ -198,5 +198,14 @@ Not listed: MongoDB, which hasn't been used yet.
 - **Website (Next.js):** pages under `app/office/`, kept out of search engines,
   and using the same design system and themes as the public site.
 - **Files:** Vercel Blob, private, served only to the signed-in owner.
+- **Email (Resend):** daily digest at 06:00 Lagos time, reminder emails, and an
+  alert for each new contact message. Needs on the API's Vercel project:
+  `RESEND_API_KEY`, `MAIL_FROM` (an address on a domain verified in Resend;
+  without it Resend's test sender only reaches the Resend account's own email),
+  optional `MAIL_TO`, and `CRON_SECRET`. The schedule is the GitHub Actions
+  workflow `.github/workflows/office-cron.yml`, which needs the same
+  `CRON_SECRET` as a repository secret. `mail_log` stops repeats.
+- **Search:** `GET /search?q=` across every module; ⌘K / Ctrl+K in The Office.
+- **Backup:** `GET /export` (Settings → Download backup) returns everything as JSON.
 - **Free-plan limits:** Neon free and Vercel Hobby are enough for one user. The
   existing pre-build guard stays.
