@@ -130,7 +130,7 @@ export const profile = {
 /** Headline numbers. Keep honest; update as they change. */
 export const stats = [
   { value: "6+", label: "Years building and writing professionally" },
-  { value: "3", label: "Companies led across simultaneously" },
+  { value: "6", label: "Companies worked with, 3 of them right now" },
   { value: "100+", label: "Writing projects delivered" },
   { value: "3", label: "Countries: Nigeria, the UAE and China" },
 ] as const;
