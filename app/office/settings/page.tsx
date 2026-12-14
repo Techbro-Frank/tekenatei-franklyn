@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useOffice } from "@/components/office/office-context";
+import { BackupCard, EmailCard } from "@/components/office/settings-extras";
 
 const fieldClass =
   "mt-1.5 w-full rounded-md border border-border bg-background px-3.5 py-2.5 text-base text-foreground transition-colors focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring sm:text-[0.95rem]";
@@ -122,6 +123,9 @@ export default function SettingsPage() {
           </div>
         </form>
       </section>
+
+      <EmailCard />
+      <BackupCard />
     </div>
   );
 }
