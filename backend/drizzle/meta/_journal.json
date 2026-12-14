@@ -50,6 +50,13 @@
       "when": 1797228536060,
       "tag": "0006_goals_log",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797230339801,
+      "tag": "0007_mail_log",
+      "breakpoints": true
     }
   ]
 }

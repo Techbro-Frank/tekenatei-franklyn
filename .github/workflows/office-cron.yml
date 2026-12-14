@@ -1,0 +1,31 @@
+# Runs The Office's scheduled emails: reminders every 10 minutes and the
+# daily digest at 06:00 Lagos time (05:00 UTC). Needs the repository secret
+# CRON_SECRET, the same value as CRON_SECRET on the API's Vercel project.
+name: Office emails
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job to run
+        type: choice
+        options: [reminders, digest]
+        default: reminders
+
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Call the API
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          JOB: ${{ github.event.schedule == '0 5 * * *' && 'digest' || inputs.job || 'reminders' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET is not set; skipping."; exit 0; fi
+          curl -fsS --max-time 60 -X POST -H "Authorization: Bearer $CRON_SECRET" "https://api.tekenateifranklyn.tech/cron/$JOB"

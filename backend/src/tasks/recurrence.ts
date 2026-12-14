@@ -5,7 +5,7 @@ export const REPEATS = ['none', 'daily', 'weekdays', 'weekly', 'monthly'] as con
 export type Repeat = (typeof REPEATS)[number];
 
 /** Minutes the time zone is ahead of UTC at a moment (e.g. 60 for Lagos). */
-function offsetMinutes(at: Date, tz: string) {
+export function offsetMinutes(at: Date, tz: string) {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' })
       .formatToParts(at)
@@ -39,4 +39,30 @@ export function nextOccurrence(start: Date, repeat: Repeat, tz = OFFICE_TZ): Dat
   // Back to a real instant (use the offset at the new date, in case it differs).
   const guess = new Date(step.getTime() - offsetMinutes(start, tz) * 60000);
   return new Date(step.getTime() - offsetMinutes(guess, tz) * 60000);
+}
+
+/** The moment local midnight starts on a day (YYYY-MM-DD) in the time zone. */
+export function startOfLocalDay(day: string, tz = OFFICE_TZ): Date {
+  const guess = new Date(`${day}T00:00:00Z`);
+  return new Date(guess.getTime() - offsetMinutes(guess, tz) * 60000);
+}
+
+/** Every date a task falls on between from and to (repeating tasks give several). */
+export function occurrencesBetween<T extends { startAt: Date | null; endAt: Date | null; repeat: string; repeatUntil: Date | null }>(
+  items: T[],
+  from: Date,
+  to: Date,
+): { item: T; start: Date }[] {
+  const out: { item: T; start: Date }[] = [];
+  for (const item of items) {
+    if (!item.startAt) continue;
+    const length = item.endAt ? item.endAt.getTime() - item.startAt.getTime() : 0;
+    let start: Date | null = item.startAt;
+    for (let i = 0; start && i < 400 && start < to; i++) {
+      if (item.repeatUntil && start > item.repeatUntil) break;
+      if (start.getTime() + length >= from.getTime()) out.push({ item, start });
+      start = nextOccurrence(start, item.repeat as Repeat);
+    }
+  }
+  return out.sort((a, b) => a.start.getTime() - b.start.getTime());
 }

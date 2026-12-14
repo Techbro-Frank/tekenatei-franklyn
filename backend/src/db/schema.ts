@@ -281,3 +281,10 @@ export const logEntries = pgTable(
 
 export type Goal = typeof goals.$inferSelect;
 export type Milestone = typeof milestones.$inferSelect;
+
+// Emails already sent (daily digests and reminders), so a cron run that
+// repeats never sends the same one twice. key is e.g. "digest:2026-12-14".
+export const mailLog = pgTable('mail_log', {
+  key: text('key').primaryKey(),
+  sentAt: timestamp('sent_at', { withTimezone: true }).notNull().defaultNow(),
+});
