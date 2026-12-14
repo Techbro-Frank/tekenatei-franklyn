@@ -7,6 +7,7 @@ import { api, type InboxMessage } from "@/lib/api";
 import { officeModules, officeNav } from "@/lib/office";
 import { cn } from "@/lib/utils";
 import { useOffice } from "@/components/office/office-context";
+import { TaskPanel } from "@/components/office/task-panel";
 
 const greeting = (h: number) => (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
 
@@ -24,7 +25,7 @@ const roadmap = [
   { phase: 3, label: "Spaces & folders", done: true },
   { phase: 4, label: "Library, learning & shopping list", done: true },
   { phase: 5, label: "Notes & documents", done: true },
-  { phase: 6, label: "Tasks & calendar" },
+  { phase: 6, label: "Tasks & calendar", done: true },
   { phase: 7, label: "Goals, progress & daily log" },
   { phase: 8, label: "Search, reminders & polish" },
 ];
@@ -76,6 +77,8 @@ export default function DashboardPage() {
           </p>
         </div>
       </section>
+
+      <TaskPanel mode="today" />
 
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         {/* Inbox preview */}

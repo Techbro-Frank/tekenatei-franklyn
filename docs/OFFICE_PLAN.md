@@ -136,7 +136,7 @@ Not listed: MongoDB, which hasn't been used yet.
 - Pin, search and recently edited lists. Notes can be attached to a resource or
   a course.
 
-## Phase 6: Tasks and calendar ⬜
+## Phase 6: Tasks and calendar ✅
 
 - **Tasks:**
   - title, what it's about, date and time, duration, priority, status

@@ -13,7 +13,6 @@ import {
   FolderInput,
   FolderOpen,
   FolderPlus,
-  ListChecks,
   NotebookPen,
   Pencil,
   Plus,
@@ -25,6 +24,7 @@ import { cn } from "@/lib/utils";
 import { SpaceGlyph } from "@/components/office/space-glyph";
 import { FormActions, Modal, fieldClass } from "@/components/office/modal";
 import { SpaceForm } from "@/components/office/space-form";
+import { TaskPanel } from "@/components/office/task-panel";
 import { ResourceCard } from "@/components/office/resource-card";
 import { ResourceForm } from "@/components/office/resource-form";
 import type { Resource } from "@/lib/library";
@@ -272,11 +272,7 @@ function SpaceView() {
 
               <FiledNotes spaceId={space.id} folderId={selected?.id ?? null} folders={folders} />
 
-              <div className="mt-8 rounded-xl border border-dashed border-border p-4">
-                <ListChecks className="size-4 text-muted-foreground" />
-                <p className="mt-3 text-sm font-medium">Tasks</p>
-                <p className="mt-0.5 text-xs text-muted-foreground">Work to do for this area · coming soon</p>
-              </div>
+              <TaskPanel mode="space" spaceId={space.id} />
             </div>
           </motion.section>
         </AnimatePresence>

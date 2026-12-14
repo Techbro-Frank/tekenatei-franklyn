@@ -32,23 +32,14 @@ export const officeModules: Record<string, OfficeModule> = {
     label: "Tasks",
     href: "/office/tasks",
     Icon: ListChecks,
-    phase: 6,
     description: "Plan the work and see it through, for yourself or for the people you support.",
-    features: [
-      "Create tasks with a time, duration, priority and what they're about",
-      "Assign them to yourself or to someone you support, like the Chairman",
-      "Track status: to do, in progress, done",
-      "Recurring tasks and reminders while the site is open",
-    ],
   },
   calendar: {
     id: "calendar",
     label: "Calendar",
     href: "/office/calendar",
     Icon: CalendarDays,
-    phase: 6,
     description: "Every task and event on one calendar: what's planned, what's due and what's done.",
-    features: ["Month, week, day and agenda views", "Click any day to add a task or event", "Drag to reschedule", "Colour by person and by space"],
   },
   goals: {
     id: "goals",
