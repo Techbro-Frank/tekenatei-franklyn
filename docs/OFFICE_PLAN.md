@@ -154,7 +154,7 @@ Not listed: MongoDB, which hasn't been used yet.
   reminders come in Phase 8.
 - **Recurring tasks**, for example daily, weekdays or weekly.
 
-## Phase 7: Goals, progress and daily log ⬜
+## Phase 7: Goals, progress and daily log ✅
 
 - **Yearly goals and priorities:**
   - for example a **2027** board, with goals grouped by priority and space

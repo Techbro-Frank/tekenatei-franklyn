@@ -8,6 +8,7 @@ import { officeModules, officeNav } from "@/lib/office";
 import { cn } from "@/lib/utils";
 import { useOffice } from "@/components/office/office-context";
 import { TaskPanel } from "@/components/office/task-panel";
+import { GoalsWidget, LearningWidget, NotesWidget, StreakChip, WeekGlance } from "@/components/office/dashboard-widgets";
 
 const greeting = (h: number) => (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
 
@@ -18,17 +19,6 @@ const timeAgo = (iso: string) => {
   if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
   return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 };
-
-/** Build roadmap for The Office (docs/OFFICE_PLAN.md). */
-const roadmap = [
-  { phase: 2, label: "Foundation, sign-in & inbox", done: true },
-  { phase: 3, label: "Spaces & folders", done: true },
-  { phase: 4, label: "Library, learning & shopping list", done: true },
-  { phase: 5, label: "Notes & documents", done: true },
-  { phase: 6, label: "Tasks & calendar", done: true },
-  { phase: 7, label: "Goals, progress & daily log" },
-  { phase: 8, label: "Search, reminders & polish" },
-];
 
 /** The current minute, ticking live; null during server render (avoids hydration mismatch). */
 const subscribeClock = (cb: () => void) => {
@@ -50,7 +40,6 @@ export default function DashboardPage() {
   }, []);
 
   const firstName = user.name.split(" ")[0];
-  const done = roadmap.filter((r) => r.done).length;
   const modules = officeNav.flatMap((g) => g.items).filter((m) => m.id !== "dashboard");
 
   return (
@@ -64,9 +53,12 @@ export default function DashboardPage() {
           TF
         </span>
         <div className="relative">
-          <p className="eyebrow">
-            {now ? now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : " "}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="eyebrow">
+              {now ? now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : " "}
+            </p>
+            <StreakChip />
+          </div>
           <h2 className="mt-3 text-3xl font-semibold sm:text-4xl">
             {now ? greeting(now.getHours()) : "Welcome"}, {firstName}.
           </h2>
@@ -78,9 +70,18 @@ export default function DashboardPage() {
         </div>
       </section>
 
-      <TaskPanel mode="today" />
-
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <TaskPanel mode="today" />
+        <WeekGlance />
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <GoalsWidget />
+        <LearningWidget />
+        <NotesWidget className="md:col-span-2 xl:col-span-1" />
+      </div>
+
+      <div>
         {/* Inbox preview */}
         <section className="min-w-0 rounded-2xl border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
@@ -142,41 +143,6 @@ export default function DashboardPage() {
           )}
         </section>
 
-        {/* Build progress */}
-        <section className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-6">
-          <div className="flex items-baseline justify-between">
-            <h3 className="font-semibold">Building The Office</h3>
-            <span className="nums text-sm text-muted-foreground">
-              {done}/{roadmap.length} phases
-            </span>
-          </div>
-          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full bg-accent transition-[width] duration-700" style={{ width: `${(done / roadmap.length) * 100}%` }} />
-          </div>
-          <ol className="mt-5 space-y-3">
-            {roadmap.map((r, i) => {
-              const next = !r.done && roadmap.slice(0, i).every((x) => x.done);
-              return (
-                <li key={r.phase} className="flex items-center gap-3 text-sm">
-                  <span
-                    className={cn(
-                      "nums flex size-6 shrink-0 items-center justify-center rounded-full border text-[0.7rem] font-semibold",
-                      r.done && "border-accent bg-accent text-accent-foreground",
-                      next && "border-accent text-accent",
-                      !r.done && !next && "border-border text-muted-foreground"
-                    )}
-                  >
-                    {r.phase}
-                  </span>
-                  <span className={cn(r.done ? "text-foreground" : "text-muted-foreground", next && "font-medium text-foreground")}>
-                    {r.label}
-                  </span>
-                  {next && <span className="ml-auto text-xs font-medium text-accent">Next</span>}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
       </div>
 
       {/* Modules */}
@@ -195,8 +161,6 @@ export default function DashboardPage() {
                   </span>
                   {m.id === "inbox" && unread > 0 ? (
                     <span className="nums rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-accent-foreground">{unread} new</span>
-                  ) : m.phase ? (
-                    <span className="text-[0.7rem] font-medium text-muted-foreground">Phase {m.phase}</span>
                   ) : (
                     <span className="text-[0.7rem] font-medium text-success">Live</span>
                   )}

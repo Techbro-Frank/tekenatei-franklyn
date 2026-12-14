@@ -46,9 +46,7 @@ export const officeModules: Record<string, OfficeModule> = {
     label: "Goals",
     href: "/office/goals",
     Icon: Target,
-    phase: 7,
     description: "Set the year's goals and priorities, and watch them move.",
-    features: ["A board for each year, starting with 2027", "Milestones linked to tasks", "Progress that fills itself as work gets done"],
   },
   spaces: {
     id: "spaces",
@@ -76,9 +74,7 @@ export const officeModules: Record<string, OfficeModule> = {
     label: "Daily log",
     href: "/office/log",
     Icon: ScrollText,
-    phase: 7,
     description: "A record of every day: what was done, learned and decided.",
-    features: ["Automatic entries as tasks are completed", "Manual entries and a short daily reflection", "Streaks and history"],
   },
   shopping: {
     id: "shopping",
