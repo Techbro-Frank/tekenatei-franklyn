@@ -12,9 +12,13 @@ import { NotesModule } from './notes/notes.module.js';
 import { TasksModule } from './tasks/tasks.module.js';
 import { GoalsModule } from './goals/goals.module.js';
 import { LogModule } from './log/log.module.js';
+import { MailModule } from './mail/mail.module.js';
+import { DigestModule } from './digest/digest.module.js';
+import { SearchModule } from './search/search.module.js';
+import { ExportModule } from './export/export.module.js';
 
 @Module({
-  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule],
+  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule, MailModule, DigestModule, SearchModule, ExportModule],
   controllers: [AppController],
   providers: [AppService],
 })
