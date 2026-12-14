@@ -290,7 +290,7 @@ export const skillFields: SkillField[] = [
           "Public speaking",
           "Documentation",
           "Presentations",
-          "Cross-cultural collaboration (Nigeria & UAE)",
+          "Cross-cultural collaboration (Nigeria, UAE & China)",
         ],
       },
     ],

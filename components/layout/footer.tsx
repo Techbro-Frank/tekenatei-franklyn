@@ -27,7 +27,7 @@ export function Footer() {
           <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{profile.tagline}</p>
           <p className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
             <MapPin className="mt-0.5 size-4 shrink-0 text-accent" />
-            Based in {profile.location.base} · working across Nigeria and the UAE
+            Based in {profile.location.base} · working across Nigeria, the UAE and China
           </p>
         </div>
 

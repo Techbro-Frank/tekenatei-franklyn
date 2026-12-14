@@ -7,7 +7,7 @@ export const homeCopy = {
       { label: "Based in", value: "Lagos, Nigeria" },
       { label: "From", value: "Bayelsa State" },
       { label: "Education", value: "B.Sc., Niger Delta University · Best Graduating Student" },
-      { label: "Works across", value: "Nigeria & the UAE" },
+      { label: "Works across", value: "Nigeria, the UAE & China" },
     ],
   },
   leadership: {

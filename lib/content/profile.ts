@@ -24,7 +24,7 @@ export const profile = {
 
   /** Short intro used on the home page. */
   intro: [
-    "I am a technical product leader, full stack software engineer and business developer working across three companies in Nigeria and the UAE.",
+    "I am a technical product leader, full stack software engineer and business developer working across three companies in Nigeria and the UAE, with partners and suppliers in China.",
     "I lead product at Anli, a hospitality management platform I helped build from the ground up. I manage procurement and operations at AVAC Horizons in Dubai, and I run IT and business development at CAADES Group, an oil & gas group in Lagos.",
     "My work sits where technology, business and people meet. I am building toward a life of enterprise, influence and service.",
   ],
@@ -32,7 +32,7 @@ export const profile = {
   location: {
     base: "Lagos, Nigeria",
     origin: "Azuzuama, Southern Ijaw, Bayelsa State",
-    worksAcross: ["Nigeria", "United Arab Emirates"],
+    worksAcross: ["Nigeria", "United Arab Emirates", "China"],
   },
 
   contact: {
@@ -132,5 +132,5 @@ export const stats = [
   { value: "6+", label: "Years building and writing professionally" },
   { value: "3", label: "Companies led across simultaneously" },
   { value: "100+", label: "Writing projects delivered" },
-  { value: "2", label: "Countries: Nigeria and the UAE" },
+  { value: "3", label: "Countries: Nigeria, the UAE and China" },
 ] as const;

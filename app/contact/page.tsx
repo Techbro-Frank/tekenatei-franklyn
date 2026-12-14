@@ -70,7 +70,7 @@ export default function ContactPage() {
                 <span>
                   <span className="font-medium text-foreground">Based in {profile.location.base}</span>
                   <br />
-                  Working across Nigeria and the UAE. Happy to meet in person in Lagos or connect remotely anywhere.
+                  Working across Nigeria, the UAE and China. Happy to meet in person in Lagos or connect remotely anywhere.
                 </span>
               </p>
               <div className="mt-5 flex gap-2 border-t border-border pt-5">
