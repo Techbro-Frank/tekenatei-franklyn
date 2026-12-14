@@ -2,9 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, desc, eq, ilike, or, type SQL } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
 import { DB, type Database } from '../db/database.module.js';
-import { folders, goals, messages, milestones, notes, resources, shoppingItems, spaces, tasks } from '../db/schema.js';
+import { expenses, folders, goals, messages, milestones, notes, resources, shoppingItems, spaces, tasks } from '../db/schema.js';
 
-export type ResultType = 'space' | 'folder' | 'note' | 'resource' | 'shopping' | 'task' | 'event' | 'goal' | 'message';
+export type ResultType = 'space' | 'folder' | 'note' | 'resource' | 'shopping' | 'task' | 'event' | 'goal' | 'message' | 'expense';
 
 export interface SearchResult {
   type: ResultType;
@@ -38,7 +38,7 @@ export class SearchService {
     const pattern = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
     const any = (...cols: PgColumn[]): SQL => or(...cols.map((c) => ilike(c, pattern)))!;
 
-    const [spaceRows, folderRows, noteRows, resourceRows, shoppingRows, taskRows, goalRows, milestoneRows, messageRows] = await Promise.all([
+    const [spaceRows, folderRows, noteRows, resourceRows, shoppingRows, taskRows, goalRows, milestoneRows, messageRows, expenseRows] = await Promise.all([
       this.db.select().from(spaces).where(any(spaces.name, spaces.description)).limit(PER_TYPE),
       this.db.select().from(folders).where(any(folders.name)).limit(PER_TYPE),
       this.db.select({ id: notes.id, kind: notes.kind, title: notes.title, text: notes.text }).from(notes).where(any(notes.title, notes.text)).orderBy(desc(notes.updatedAt)).limit(PER_TYPE),
@@ -53,6 +53,7 @@ export class SearchService {
         .where(and(any(milestones.title)))
         .limit(PER_TYPE),
       this.db.select().from(messages).where(any(messages.name, messages.email, messages.organisation, messages.topic, messages.body)).orderBy(desc(messages.createdAt)).limit(PER_TYPE),
+      this.db.select().from(expenses).where(any(expenses.item, expenses.note)).orderBy(desc(expenses.day)).limit(PER_TYPE),
     ]);
 
     const out: SearchResult[] = [];
@@ -76,6 +77,8 @@ export class SearchService {
     for (const m of milestoneRows)
       if (!seen.has(m.goalId)) out.push({ type: 'goal', id: m.goalId, title: m.goal, detail: `Milestone: ${m.title}`, href: `/office/goals?year=${m.year}&open=${m.goalId}` });
     for (const m of messageRows) out.push({ type: 'message', id: m.id, title: `${m.name}: ${m.topic}`, detail: snippet(m.body, q), href: `/office/inbox?m=${m.id}` });
+    for (const e of expenseRows)
+      out.push({ type: 'expense', id: e.id, title: e.item, detail: `${e.currency} ${e.amount.toLocaleString('en-NG')} · ${e.day}`, href: `/office/expenses?month=${e.day.slice(0, 7)}&open=${e.id}` });
     return out;
   }
 }

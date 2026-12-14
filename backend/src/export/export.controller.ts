@@ -14,7 +14,7 @@ export class ExportController {
   @Header('Cache-Control', 'no-store')
   async export(@Res({ passthrough: true }) res: Response) {
     const db = this.db;
-    const [account, spaces, folders, resources, shopping, notes, people, tasks, taskCompletions, goals, milestones, days, logEntries, messages] = await Promise.all([
+    const [account, spaces, folders, resources, shopping, notes, people, tasks, taskCompletions, goals, milestones, days, logEntries, messages, expenseCategories, expenses] = await Promise.all([
       db.select({ name: t.users.name, email: t.users.email, createdAt: t.users.createdAt }).from(t.users),
       db.select().from(t.spaces),
       db.select().from(t.folders),
@@ -29,6 +29,8 @@ export class ExportController {
       db.select().from(t.days),
       db.select().from(t.logEntries),
       db.select().from(t.messages),
+      db.select().from(t.expenseCategories),
+      db.select().from(t.expenses),
     ]);
     const stamp = new Date().toISOString().slice(0, 10);
     res.setHeader('Content-Disposition', `attachment; filename="the-office-backup-${stamp}.json"`);
@@ -37,7 +39,7 @@ export class ExportController {
       version: 1,
       exportedAt: new Date().toISOString(),
       note: 'Uploaded files and pictures are referenced by path; they stay in the private Blob store.',
-      data: { account, spaces, folders, resources, shopping, notes, people, tasks, taskCompletions, goals, milestones, days, logEntries, messages },
+      data: { account, spaces, folders, resources, shopping, notes, people, tasks, taskCompletions, goals, milestones, days, logEntries, messages, expenseCategories, expenses },
     };
   }
 }

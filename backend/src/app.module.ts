@@ -16,9 +16,10 @@ import { MailModule } from './mail/mail.module.js';
 import { DigestModule } from './digest/digest.module.js';
 import { SearchModule } from './search/search.module.js';
 import { ExportModule } from './export/export.module.js';
+import { ExpensesModule } from './expenses/expenses.module.js';
 
 @Module({
-  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule, MailModule, DigestModule, SearchModule, ExportModule],
+  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule, MailModule, DigestModule, SearchModule, ExportModule, ExpensesModule],
   controllers: [AppController],
   providers: [AppService],
 })
