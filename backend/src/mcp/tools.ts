@@ -127,14 +127,17 @@ export function registerTools(server: McpServer, ctx: Ctx) {
       const from = startOfLocalDay(today);
       const to = new Date(from.getTime() + 86_400_000);
       const year = Number(today.slice(0, 4)) + (today.slice(5, 7) === '12' ? 1 : 0);
-      const [open, todays, goals, log, inbox, spend] = await Promise.all([
+      const [open, todays, goals, log, inbox, spend, opps] = await Promise.all([
         call<{ tasks: Json[] }>('GET', '/tasks'),
         call<{ tasks: Json[] }>('GET', `/tasks?from=${from.toISOString()}&to=${to.toISOString()}`),
         call<{ goals: Json[] }>('GET', `/goals?year=${year}`),
         call<Json>('GET', '/log/summary'),
         call<{ messages: { read: boolean }[] }>('GET', '/messages'),
         call<{ expenses: { amount: number; currency: string }[] }>('GET', `/expenses?from=${today.slice(0, 8)}01&to=${today}`),
+        call<{ opportunities: Json[] }>('GET', '/opportunities'),
       ]);
+      const soon = new Date(from.getTime() + 30 * 86_400_000).toISOString().slice(0, 10);
+      const active = (o: Json) => !['attended', 'won', 'unsuccessful', 'skipped'].includes(o.status as string);
       const slim = (t: Json) => ({ id: t.id, title: t.title, kind: t.kind, status: t.status, priority: t.priority, startAt: t.startAt, allDay: t.allDay, repeat: t.repeat });
       const spent: Record<string, number> = {};
       for (const e of spend.expenses) spent[e.currency] = (spent[e.currency] ?? 0) + e.amount;
@@ -148,6 +151,8 @@ export function registerTools(server: McpServer, ctx: Ctx) {
         streak: log.streak,
         unread_messages: inbox.messages.filter((m) => !m.read).length,
         spent_this_month: spent,
+        opportunity_deadlines_next_30_days: opps.opportunities.filter((o) => active(o) && o.deadline && (o.deadline as string) >= today && (o.deadline as string) <= soon).map((o) => ({ id: o.id, name: o.name, deadline: o.deadline, status: o.status, nextAction: o.nextAction })),
+        opportunity_events_next_30_days: opps.opportunities.filter((o) => active(o) && o.startDate && (o.startDate as string) >= today && (o.startDate as string) <= soon).map((o) => ({ id: o.id, name: o.name, startDate: o.startDate, location: o.location, status: o.status })),
       };
     }),
   );

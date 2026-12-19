@@ -59,6 +59,14 @@ GET /ventures
 POST /ventures {name, parentId?, nameTbd?, kind?, tagline?, description?, status?, color?, icon?, services?: string[], spaceId?}
 PATCH /ventures/:id | DELETE /ventures/:id
 
+OPPORTUNITIES (events, scholarships, grants & pitches, fellowships, hackathons; dates YYYY-MM-DD, any may be null)
+GET /opportunities
+POST /opportunities {name, category?, type?, organiser?, location?, startDate?, endDate?, deadline?, dateStatus? confirmed|expected|tbc|rolling, description?, benefit?, cost?, eligibility?, students?, graduates?, region?, fit? very_high|high|medium|low, fitNote?, projectIdeas?, nextAction?, link?, status?, notes?}
+PATCH /opportunities/:id   status: not_started|interested|preparing|applied|registered|attended|won|unsuccessful|skipped
+POST /opportunities/import {rows: [...same fields]}   Adds or updates (keeps your status and notes)
+POST /opportunities/:id/next-year   Copies it for next year's edition
+DELETE /opportunities/:id
+
 INBOX (contact-form messages)
 GET /messages | PATCH /messages/:id {read} | DELETE /messages/:id
 `;

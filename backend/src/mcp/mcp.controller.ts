@@ -35,7 +35,7 @@ export class McpController {
       { name: 'the-office', title: 'The Office', version: '1.0.0' },
       {
         instructions:
-          "The Office is Tekenatei Franklyn's private workspace: tasks and calendar, goals, daily log, notes, spaces, learning library, shopping list, expenses and ventures (Franklyn Group). Start with get_overview or search. Use the specific tools for common actions, and office_api (with api_guide) for anything else. Dates are in Africa/Lagos time. Confirm before deleting things.",
+          "The Office is Tekenatei Franklyn's private workspace: tasks and calendar, goals, daily log, notes, spaces, learning library, shopping list, expenses, ventures (Franklyn Group) and opportunities (events, scholarships, grants and pitches). Start with get_overview or search. Use the specific tools for common actions, and office_api (with api_guide) for anything else. Dates are in Africa/Lagos time. Confirm before deleting things.",
       },
     );
     registerTools(server, { base, token });

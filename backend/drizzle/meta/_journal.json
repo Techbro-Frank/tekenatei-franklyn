@@ -71,6 +71,13 @@
       "when": 1797656898826,
       "tag": "0009_ventures_oauth",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797659126556,
+      "tag": "0010_opportunities",
+      "breakpoints": true
     }
   ]
 }

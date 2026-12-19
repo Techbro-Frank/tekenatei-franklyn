@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, inArray, isNotNull, lt, ne, or, isNull, gte } from 'drizzle-orm';
 import { DB, type Database } from '../db/database.module.js';
-import { mailLog, messages, people, tasks, type Task } from '../db/schema.js';
+import { mailLog, messages, opportunities, people, tasks, type Task } from '../db/schema.js';
 import { GoalsService } from '../goals/goals.service.js';
 import { dayKey, LogService } from '../log/log.service.js';
 import { esc, layout, MailService, type Mail } from '../mail/mail.service.js';
@@ -99,6 +99,17 @@ export class DigestService {
     ]);
     const active = goals.filter((g) => g.status === 'active').slice(0, 5);
 
+    // Opportunities: deadlines in the next week, and events starting today.
+    const weekOut = dayKey(new Date(now.getTime() + 7 * DAY));
+    const opps = (await this.db.select().from(opportunities)).filter((o) => !['attended', 'won', 'unsuccessful', 'skipped'].includes(o.status));
+    const oppLines: Line[] = [
+      ...opps
+        .filter((o) => o.deadline && o.deadline >= day && o.deadline <= weekOut)
+        .sort((a, b) => a.deadline!.localeCompare(b.deadline!))
+        .map((o) => ({ title: `${o.name}: deadline`, when: o.deadline === day ? 'Today' : date.format(new Date(`${o.deadline}T12:00:00Z`)), high: true })),
+      ...opps.filter((o) => o.startDate === day).map((o) => ({ title: `${o.name}${o.location ? ` (${o.location})` : ''}`, when: 'Starts today' })),
+    ];
+
     const bits = [plural(todos.length, 'task'), events.length ? plural(events.length, 'event') : '', overdue.length ? `${overdue.length} overdue` : '']
       .filter(Boolean)
       .join(', ');
@@ -130,6 +141,7 @@ export class DigestService {
         list('Tasks', todos) +
         list('Overdue', overdue) +
         list('Reminders', reminders) +
+        list('Opportunities', oppLines) +
         goalHtml +
         `<p style="margin:20px 0 0;font-size:13px;color:#52525b">${footer.map(esc).join('<br>')}</p>`,
     );
@@ -139,6 +151,7 @@ export class DigestService {
       textList('Tasks', todos) +
       textList('Overdue', overdue) +
       textList('Reminders', reminders) +
+      textList('Opportunities', oppLines) +
       (active.length ? `\nGOALS\n${active.map((g) => `- ${g.title}: ${g.progress}%`).join('\n')}\n` : '') +
       `\n${footer.join('\n')}\n\n${site()}/office`;
     return { subject, html, text, day, empty };

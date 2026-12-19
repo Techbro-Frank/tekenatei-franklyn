@@ -20,9 +20,10 @@ import { ExpensesModule } from './expenses/expenses.module.js';
 import { VenturesModule } from './ventures/ventures.module.js';
 import { OAuthModule } from './oauth/oauth.module.js';
 import { McpModule } from './mcp/mcp.module.js';
+import { OpportunitiesModule } from './opportunities/opportunities.module.js';
 
 @Module({
-  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule, MailModule, DigestModule, SearchModule, ExportModule, ExpensesModule, VenturesModule, OAuthModule, McpModule],
+  imports: [DatabaseModule, AuthModule, MessagesModule, SpacesModule, FilesModule, ResourcesModule, ShoppingModule, NotesModule, TasksModule, GoalsModule, LogModule, MailModule, DigestModule, SearchModule, ExportModule, ExpensesModule, VenturesModule, OAuthModule, McpModule, OpportunitiesModule],
   controllers: [AppController],
   providers: [AppService],
 })

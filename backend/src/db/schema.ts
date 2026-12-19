@@ -379,3 +379,41 @@ export const oauthTokens = pgTable(
   },
   (table) => [index('oauth_tokens_client_idx').on(table.clientId)],
 );
+
+// Opportunities: events, scholarships, grants, pitches, fellowships and
+// hackathons to apply for or attend. Dates are YYYY-MM-DD; any may be unknown.
+export const opportunities = pgTable(
+  'opportunities',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    code: text('code'), // e.g. "S14" from a research sheet
+    category: text('category').notNull().default('Other'),
+    name: text('name').notNull(),
+    type: text('type'),
+    organiser: text('organiser'),
+    location: text('location'),
+    startDate: text('start_date'),
+    endDate: text('end_date'),
+    deadline: text('deadline'),
+    dateStatus: text('date_status').notNull().default('expected'), // confirmed | expected | tbc | rolling
+    description: text('description'),
+    benefit: text('benefit'),
+    cost: text('cost'),
+    eligibility: text('eligibility'),
+    students: text('students'), // can students apply? e.g. "Yes", "No", "Check"
+    graduates: text('graduates'), // can graduates / NYSC apply?
+    region: text('region'), // Nigeria / Niger Delta specific?
+    fit: text('fit').notNull().default('medium'), // very_high | high | medium | low
+    fitNote: text('fit_note'),
+    projectIdeas: text('project_ideas'),
+    nextAction: text('next_action'),
+    link: text('link'),
+    status: text('status').notNull().default('not_started'),
+    notes: text('notes'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('opportunities_start_idx').on(table.startDate), index('opportunities_deadline_idx').on(table.deadline)],
+);
+
+export type Opportunity = typeof opportunities.$inferSelect;
