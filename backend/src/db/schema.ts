@@ -1,4 +1,4 @@
-import { type AnyPgColumn, boolean, index, integer, numeric, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, index, integer, jsonb, numeric, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 
 /**
  * The database blueprint (the "schema"). Each pgTable is one table, and each
@@ -316,3 +316,66 @@ export const expenses = pgTable(
 );
 
 export type Expense = typeof expenses.$inferSelect;
+
+// Ventures: Franklyn Group and the companies and products under it.
+export const ventures = pgTable('ventures', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  parentId: uuid('parent_id').references((): AnyPgColumn => ventures.id, { onDelete: 'set null' }),
+  name: text('name').notNull(),
+  nameTbd: boolean('name_tbd').notNull().default(false), // the name is a working title
+  kind: text('kind').notNull().default('company'), // group | company | product | brand
+  tagline: text('tagline'),
+  description: text('description'),
+  status: text('status').notNull().default('idea'), // idea | planning | building | launched
+  color: text('color').notNull().default('blue'),
+  icon: text('icon').notNull().default('building'),
+  services: jsonb('services').$type<string[]>().notNull().default([]),
+  spaceId: uuid('space_id').references(() => spaces.id, { onDelete: 'set null' }),
+  position: integer('position').notNull().default(0),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export type Venture = typeof ventures.$inferSelect;
+
+// OAuth for the Claude connector (MCP). Apps register themselves, the owner
+// approves them on the website, and they get tokens. Only hashes are stored.
+export const oauthClients = pgTable('oauth_clients', {
+  id: text('id').primaryKey(), // client_id
+  name: text('name').notNull(),
+  redirectUris: jsonb('redirect_uris').$type<string[]>().notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const oauthCodes = pgTable('oauth_codes', {
+  codeHash: text('code_hash').primaryKey(),
+  clientId: text('client_id')
+    .notNull()
+    .references(() => oauthClients.id, { onDelete: 'cascade' }),
+  userId: uuid('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  redirectUri: text('redirect_uri').notNull(),
+  codeChallenge: text('code_challenge').notNull(),
+  expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+});
+
+export const oauthTokens = pgTable(
+  'oauth_tokens',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    clientId: text('client_id')
+      .notNull()
+      .references(() => oauthClients.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    accessHash: text('access_hash').notNull().unique(),
+    refreshHash: text('refresh_hash').notNull().unique(),
+    accessExpiresAt: timestamp('access_expires_at', { withTimezone: true }).notNull(),
+    refreshExpiresAt: timestamp('refresh_expires_at', { withTimezone: true }).notNull(),
+    lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index('oauth_tokens_client_idx').on(table.clientId)],
+);
