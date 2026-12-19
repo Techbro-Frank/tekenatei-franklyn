@@ -16,6 +16,10 @@ import {
   Star,
   Users,
   type LucideIcon,
+  Footprints,
+  Sparkles,
+  ShoppingBag,
+  Laptop,
 } from "lucide-react";
 import type * as React from "react";
 
@@ -37,6 +41,10 @@ export const spaceIcons: Record<string, LucideIcon> = {
   flag: Flag,
   heart: Heart,
   star: Star,
+  sparkles: Sparkles,
+  footprints: Footprints,
+  bag: ShoppingBag,
+  laptop: Laptop,
 };
 
 /** Mid-tone colours that read well on both the light and dark themes. */

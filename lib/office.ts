@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Target,
   Wallet,
+  Network,
   type LucideIcon,
 } from "lucide-react";
 
@@ -24,6 +25,13 @@ export interface OfficeModule {
 
 export const officeModules: Record<string, OfficeModule> = {
   dashboard: { id: "dashboard", label: "Dashboard", href: "/office", Icon: LayoutDashboard, description: "Your day at a glance." },
+  ventures: {
+    id: "ventures",
+    label: "Ventures",
+    href: "/office/ventures",
+    Icon: Network,
+    description: "Franklyn Group and the companies you are building under it.",
+  },
   inbox: { id: "inbox", label: "Inbox", href: "/office/inbox", Icon: Inbox, description: "Messages sent through the website's contact form." },
   tasks: {
     id: "tasks",
@@ -92,7 +100,7 @@ export const officeModules: Record<string, OfficeModule> = {
 };
 
 export const officeNav: { title: string; items: OfficeModule[] }[] = [
-  { title: "Overview", items: [officeModules.dashboard, officeModules.inbox] },
+  { title: "Overview", items: [officeModules.dashboard, officeModules.ventures, officeModules.inbox] },
   { title: "Plan", items: [officeModules.tasks, officeModules.calendar, officeModules.goals] },
   { title: "Knowledge", items: [officeModules.spaces, officeModules.library, officeModules.notes] },
   { title: "Track", items: [officeModules.log] },
@@ -101,5 +109,6 @@ export const officeNav: { title: string; items: OfficeModule[] }[] = [
 
 /** The module for a pathname (for the top bar title). */
 export const moduleForPath = (path: string) =>
+  (path.startsWith("/office/connect") ? officeModules.settings : undefined) ??
   Object.values(officeModules).find((m) => (m.href === "/office" ? path === "/office" : path.startsWith(m.href))) ??
   officeModules.dashboard;
