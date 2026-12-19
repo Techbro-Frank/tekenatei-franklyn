@@ -139,7 +139,7 @@ export function OfficeShell({ children }: { children: React.ReactNode }) {
       })
       .catch((err) => {
         if (cancelled) return;
-        if (err instanceof ApiError && err.status === 401) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+        if (err instanceof ApiError && err.status === 401) router.replace(`/login?next=${encodeURIComponent(pathname + window.location.search)}`);
       });
     return () => {
       cancelled = true;

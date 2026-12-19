@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, CircleDashed, DatabaseBackup, Download, Eye, Loader2, Mail, Send } from "lucide-react";
+import { CheckCircle2, CircleDashed, Copy, DatabaseBackup, Download, Eye, Loader2, Mail, PlugZap, Send, Unplug } from "lucide-react";
 import { api, API_URL } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -118,6 +118,89 @@ export function BackupCard() {
         {busy ? <Loader2 className="animate-spin" /> : <Download />} Download backup
       </Button>
       {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
+    </section>
+  );
+}
+
+interface Connection {
+  id: string;
+  app: string;
+  createdAt: string;
+  lastUsedAt: string | null;
+}
+
+const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "not yet");
+
+/** How to connect Claude to The Office, and the apps connected now. */
+export function ClaudeCard() {
+  const url = `${API_URL}/mcp`;
+  const [connections, setConnections] = React.useState<Connection[] | null>(null);
+  const [copied, setCopied] = React.useState(false);
+
+  React.useEffect(() => {
+    api<{ connections: Connection[] }>("/oauth/connections").then((r) => setConnections(r.connections), () => setConnections([]));
+  }, []);
+
+  const copy = async () => {
+    await navigator.clipboard.writeText(url).catch(() => {});
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  };
+  const revoke = async (c: Connection) => {
+    if (!window.confirm(`Disconnect ${c.app}? It will lose access to The Office straight away.`)) return;
+    await api(`/oauth/connections/${c.id}`, { method: "DELETE" }).catch(() => {});
+    setConnections((cs) => cs?.filter((x) => x.id !== c.id) ?? null);
+  };
+
+  return (
+    <section className="rounded-2xl border border-border bg-card p-6 lg:col-span-2">
+      <h2 className="flex items-center gap-2 font-semibold">
+        <PlugZap className="size-4 text-accent" /> Claude
+      </h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Connect Claude (claude.ai, the desktop and mobile apps, Cowork) so you can ask it to read, add, change or delete anything in The Office from a chat.
+      </p>
+      <div className="mt-5 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">Connector URL</p>
+          <div className="mt-1.5 flex gap-2">
+            <code className="min-w-0 flex-1 truncate rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm">{url}</code>
+            <Button variant="secondary" onClick={copy}>
+              {copied ? <CheckCircle2 /> : <Copy />} {copied ? "Copied" : "Copy"}
+            </Button>
+          </div>
+          <ol className="mt-4 list-decimal space-y-1.5 pl-5 text-sm text-muted-foreground">
+            <li>In Claude, open Settings → Connectors → Add custom connector.</li>
+            <li>Name it &ldquo;The Office&rdquo; and paste the URL above. Leave the advanced settings empty.</li>
+            <li>Press Connect. You&rsquo;ll come back here to sign in and press Allow.</li>
+            <li>In a chat, turn The Office on from the tools menu, then ask away, e.g. &ldquo;log ₦500 for water&rdquo;.</li>
+          </ol>
+        </div>
+        <div>
+          <p className="text-xs font-medium text-muted-foreground">Connected now</p>
+          {!connections ? (
+            <Loader2 className="mt-3 size-4 animate-spin text-muted-foreground" />
+          ) : !connections.length ? (
+            <p className="mt-2 text-sm text-muted-foreground">Nothing is connected yet.</p>
+          ) : (
+            <ul className="mt-2 divide-y divide-border rounded-lg border border-border">
+              {connections.map((c) => (
+                <li key={c.id} className="flex items-center gap-3 px-3.5 py-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">{c.app}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      Connected {when(c.createdAt)} · last used {when(c.lastUsedAt)}
+                    </span>
+                  </span>
+                  <button type="button" onClick={() => void revoke(c)} className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-destructive hover:bg-muted">
+                    <Unplug className="size-3.5" /> Disconnect
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

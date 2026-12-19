@@ -182,6 +182,20 @@ Not listed: MongoDB, which hasn't been used yet.
 - Data **export and backup**, error handling, more tests, and a final security
   review.
 
+## After launch: Ventures and the Claude connector ✅
+
+- **Ventures** (`/office/ventures`): Franklyn Group at the top and the companies
+  under it (Tekena Advisory Limited, the digital literacy platform, AI Co-Learner,
+  the shoe brand), each with its stage (idea → planning → building → launched),
+  services and a "Name TBD" badge until the name is final. All editable.
+- **Claude connector:** an MCP server at `https://api.tekenateifranklyn.tech/mcp`
+  that Claude (claude.ai, desktop, mobile, Cowork) adds as a custom connector.
+  OAuth 2.1 with PKCE and dynamic client registration; only Claude's callback
+  hosts may register. The owner approves on `/office/connect`; Settings lists
+  and disconnects apps. Tools: get_overview, search, create_task, update_task,
+  create_note, log_expense, create_goal, add_shopping_item, add_log_entry,
+  api_guide and office_api (any endpoint, except sign-in, approvals and jobs).
+
 ---
 
 ## Technical notes
