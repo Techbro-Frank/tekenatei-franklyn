@@ -12,6 +12,7 @@ import {
   Target,
   Wallet,
   Network,
+  Compass,
   type LucideIcon,
 } from "lucide-react";
 
@@ -39,6 +40,13 @@ export const officeModules: Record<string, OfficeModule> = {
     href: "/office/tasks",
     Icon: ListChecks,
     description: "Plan the work and see it through, for yourself or for the people you support.",
+  },
+  opportunities: {
+    id: "opportunities",
+    label: "Opportunities",
+    href: "/office/opportunities",
+    Icon: Compass,
+    description: "Events, scholarships, grants and fellowships, with every deadline on a calendar.",
   },
   calendar: {
     id: "calendar",
@@ -101,7 +109,7 @@ export const officeModules: Record<string, OfficeModule> = {
 
 export const officeNav: { title: string; items: OfficeModule[] }[] = [
   { title: "Overview", items: [officeModules.dashboard, officeModules.ventures, officeModules.inbox] },
-  { title: "Plan", items: [officeModules.tasks, officeModules.calendar, officeModules.goals] },
+  { title: "Plan", items: [officeModules.tasks, officeModules.calendar, officeModules.opportunities, officeModules.goals] },
   { title: "Knowledge", items: [officeModules.spaces, officeModules.library, officeModules.notes] },
   { title: "Track", items: [officeModules.log] },
   { title: "Personal", items: [officeModules.expenses, officeModules.shopping] },

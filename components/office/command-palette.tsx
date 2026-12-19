@@ -17,13 +17,14 @@ import {
   ShoppingBag,
   Target,
   Wallet,
+  Compass,
   type LucideIcon,
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { officeModules } from "@/lib/office";
 import { cn } from "@/lib/utils";
 
-type ResultType = "space" | "folder" | "note" | "resource" | "shopping" | "task" | "event" | "goal" | "message" | "expense";
+type ResultType = "space" | "folder" | "note" | "resource" | "shopping" | "task" | "event" | "goal" | "message" | "expense" | "opportunity";
 
 interface Result {
   type: ResultType;
@@ -42,6 +43,7 @@ const typeMeta: Record<ResultType, { label: string; Icon: LucideIcon }> = {
   space: { label: "Spaces", Icon: FolderKanban },
   folder: { label: "Folders", Icon: Folder },
   shopping: { label: "Shopping", Icon: ShoppingBag },
+  opportunity: { label: "Opportunities", Icon: Compass },
   expense: { label: "Expenses", Icon: Wallet },
   message: { label: "Messages", Icon: Mail },
 };
