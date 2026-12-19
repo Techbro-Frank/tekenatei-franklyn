@@ -198,6 +198,19 @@ Not listed: MongoDB, which hasn't been used yet.
 
 ---
 
+## After launch: Opportunities ✅
+
+- **Opportunities** (`/office/opportunities`): events, scholarships, grants, pitches,
+  hackathons and fellowships, for every year (no year in the name).
+- Views: a month calendar (events on the days they run, application deadlines flagged
+  on their own day), an Upcoming list by month, and an Undated list for rolling calls.
+- Filters: category group, fit, status, graduates/NYSC, students, Nigeria/Niger Delta.
+- Side panel per item: status tracking, next action (one tap to make it a task),
+  eligibility answers, project ideas, autosaved notes, Copy to next year.
+- Research sheets come in through **Import sheet** (CSV). Re-importing updates rows and
+  keeps your status and notes. The data lives only in the database, never in the repo.
+- Deadlines show on the dashboard, in the morning email, in ⌘K search and to Claude.
+
 ## Technical notes
 
 - **Database (Neon Postgres, via Drizzle). Tables:**
