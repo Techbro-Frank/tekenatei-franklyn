@@ -8,6 +8,7 @@ import { officeModules, officeNav } from "@/lib/office";
 import { cn } from "@/lib/utils";
 import { useOffice } from "@/components/office/office-context";
 import { TaskPanel } from "@/components/office/task-panel";
+import { OpportunitiesWidget } from "@/components/office/opportunities-widget";
 import { GoalsWidget, LearningWidget, NotesWidget, StreakChip, WeekGlance } from "@/components/office/dashboard-widgets";
 
 const greeting = (h: number) => (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening");
@@ -81,7 +82,7 @@ export default function DashboardPage() {
         <NotesWidget className="md:col-span-2 xl:col-span-1" />
       </div>
 
-      <div>
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Inbox preview */}
         <section className="min-w-0 rounded-2xl border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
@@ -142,7 +143,7 @@ export default function DashboardPage() {
             </ul>
           )}
         </section>
-
+        <OpportunitiesWidget />
       </div>
 
       {/* Modules */}
